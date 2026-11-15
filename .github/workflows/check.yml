@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # check.js compares every release tag.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save n3@2 rdf-validate-shacl@0.6 @zazuko/env-node@3
+      - run: node .github/scripts/check.js

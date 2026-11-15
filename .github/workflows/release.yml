@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+# Run from the Actions tab on main. Snapshots every new shapes version to
+# .version/, commits it, tags the commit with <name>/<version> for each and
+# publishes a GitHub release per tag.
+
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # check.js compares every release tag.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save n3@2 rdf-validate-shacl@0.6 @zazuko/env-node@3
+      - id: release
+        run: node .github/scripts/release.js
+      - run: node .github/scripts/check.js
+      - name: Commit, tag and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAGS: ${{ steps.release.outputs.tags }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .version
+          git commit -m "Release $TAGS"
+          for tag in $TAGS; do git tag -a "$tag" -m "Release $tag"; done
+          git push origin HEAD:main $TAGS
+          for tag in $TAGS; do gh release create "$tag" --title "$tag" --generate-notes; done
