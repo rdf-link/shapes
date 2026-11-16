@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+# Runs on every push to main. Tags and publishes a GitHub release for every
+# version merged with its snapshots but not tagged yet. Does nothing otherwise.
+
+name: Publish
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # publish.js and check.js read every release tag.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save n3@2 rdf-validate-shacl@0.6 @zazuko/env-node@3
+      - run: node .github/scripts/check.js
+      - name: Tag and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node .github/scripts/publish.js

@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
-prefix :                <https://ns.rdf.link/ontology/shapes#>
+prefix :                <https://ns.rdf.link/ontology/shapes/>
 prefix ontology:        <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -34,7 +34,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
         ontology:preferredNamespacePrefix "ontology-shapes" ;
-        ontology:preferredNamespaceUri "https://ns.rdf.link/ontology/shapes#"^^xsd:anyURI ;
+        ontology:preferredNamespaceUri "https://ns.rdf.link/ontology/shapes/"^^xsd:anyURI ;
         rdfs:seeAlso <https://shapes.rdf.link/ontology/> ;
     .
 
@@ -159,7 +159,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:anyURI ;
-            sh:pattern "^https?://.*[/#]$" ;
+            sh:pattern "^https?://.*/$" ;
         ], [
             sh:path ontology:priorVersion ;
             sh:name "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;

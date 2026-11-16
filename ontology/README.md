@@ -22,7 +22,7 @@ Targets `ontology:Ontology` and the subject of any property whose domain it is.
 | `license` | exactly `<https://creativecommons.org/licenses/by/4.0/>` |
 | `language` | at least one IRI matching the [EU language authority](http://publications.europa.eu/resource/authority/language) pattern `…/language/<CODE>` |
 | `preferredNamespacePrefix` | exactly one `xsd:string` usable as a Turtle prefix |
-| `preferredNamespaceUri` | exactly one `xsd:anyURI` ending in `/` or `#` |
+| `preferredNamespaceUri` | exactly one `xsd:anyURI` ending in `/` |
 | `priorVersion` | at most one IRI. If present, the ontology also needs `backwardCompatibleWith` or `incompatibleWith` |
 | `backwardCompatibleWith` | IRIs, never also `incompatibleWith` |
 | `incompatibleWith` | IRIs |
