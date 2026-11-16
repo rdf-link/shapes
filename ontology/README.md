@@ -2,8 +2,8 @@
 
 SHACL shapes that check the description of an [RDF Link ontology](https://ontology.rdf.link/ontology/): its title, creator, version, licence and languages.
 
-- [`shapes.trig`](shapes.trig): the shapes graph `https://ns.rdf.link/ontology/1.0.0-shapes`.
-- [`example.trig`](example.trig): a conforming ontology description, in the graph `https://ns.rdf.link/ontology/1.0.0-example`.
+- [`shapes.trig`](shapes.trig): the shapes graph `https://ns.rdf.link/ontology/shapes/1.0.0`.
+- [`example.trig`](example.trig): a conforming ontology description, in the graph `https://ns.rdf.link/ontology/example/1.0.0`.
 
 ## `OntologyShape`
 

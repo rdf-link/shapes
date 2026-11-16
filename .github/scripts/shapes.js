@@ -29,14 +29,14 @@ const value = (quads, predicate) => quads.find(q => q.predicate.value === predic
 // The IRIs of version <version> of the ontology <name>, its shapes and example data.
 const iris = (name, version) => ({
     ontology: `${NS}${name}/${version}`,
-    shapes: `${NS}${name}/${version}-shapes`,
-    example: `${NS}${name}/${version}-example`,
+    shapes: `${NS}${name}/shapes/${version}`,
+    example: `${NS}${name}/example/${version}`,
 });
 
 // The tag, and release branch, of a version: <name>/<version>, for example ontology/1.0.0.
 const tagOf = (name, version) => `${name}/${version}`;
 
-// .version/<name>/<version>-shapes.trig, mirroring the graph name.
+// .version/<name>/shapes/<version>.trig, mirroring the graph name.
 const snapshotOf = graph => path.join(".version", graph.slice(NS.length) + ".trig");
 
 // The two files released for a folder, with the graph each must hold.

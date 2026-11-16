@@ -9,7 +9,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology/1.0.0-example> {
+<https://ns.rdf.link/ontology/example/1.0.0> {
     ## Ontology
     <https://example.org/recipe/>
         a owl:Ontology ;

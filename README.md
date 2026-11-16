@@ -8,15 +8,15 @@ Only ontologies that define classes and properties have shapes.
 
 | Folder | Shapes graph | Validates | Shapes | Example |
 |---|---|---|---|---|
-| [`ontology/`](ontology/README.md) | `https://ns.rdf.link/ontology/1.0.0-shapes` | [`https://ns.rdf.link/ontology/`](https://ontology.rdf.link/ontology/) | [`shapes.trig`](ontology/shapes.trig) | [`example.trig`](ontology/example.trig) |
+| [`ontology/`](ontology/README.md) | `https://ns.rdf.link/ontology/shapes/1.0.0` | [`https://ns.rdf.link/ontology/`](https://ontology.rdf.link/ontology/) | [`shapes.trig`](ontology/shapes.trig) | [`example.trig`](ontology/example.trig) |
 
 
 ## File layout
 
 Each folder mirrors an ontology folder in [rdf-link/ontology](https://github.com/rdf-link/ontology) and holds two TriG files:
 
-- `shapes.trig`: the shapes, in a named graph `https://ns.rdf.link/<name>/<version>-shapes`, which is also their version IRI. Shapes are named in the namespace `https://ns.rdf.link/<name>/shapes/`.
-- `example.trig`: data that conforms to the shapes, in a named graph `https://ns.rdf.link/<name>/<version>-example`.
+- `shapes.trig`: the shapes, in a named graph `https://ns.rdf.link/<name>/shapes/<version>`, which is also their version IRI. Shapes are named in the namespace `https://ns.rdf.link/<name>/shapes/`.
+- `example.trig`: data that conforms to the shapes, in a named graph `https://ns.rdf.link/<name>/example/<version>`.
 
 Each file follows the layout of an ontology's `ontology.trig`: an SPDX header, a `## Namespaces` section, then a `## Graph` section holding the named graph, indented by four spaces. Inside the shapes graph come these sections:
 
@@ -36,8 +36,8 @@ The shapes for an ontology share its version. For version `<version>` of `https:
 
 - `versionInfo` is `"<version>"`, the ontology's `versionInfo`;
 - `owl:imports` is the ontology's version IRI, `https://ns.rdf.link/<name>/<version>`;
-- the version IRI and graph name are `https://ns.rdf.link/<name>/<version>-shapes`;
-- the example data's graph name is `https://ns.rdf.link/<name>/<version>-example`.
+- the version IRI and graph name are `https://ns.rdf.link/<name>/shapes/<version>`;
+- the example data's graph name is `https://ns.rdf.link/<name>/example/<version>`.
 
 Releasing a new version of an ontology therefore means releasing its shapes and example data at the same version, even when they don't change.
 
@@ -58,8 +58,8 @@ Snapshot paths mirror graph names:
 
 | Graph name | Snapshot |
 |---|---|
-| `https://ns.rdf.link/<name>/<version>-shapes` | `.version/<name>/<version>-shapes.trig` |
-| `https://ns.rdf.link/<name>/<version>-example` | `.version/<name>/<version>-example.trig` |
+| `https://ns.rdf.link/<name>/shapes/<version>` | `.version/<name>/shapes/<version>.trig` |
+| `https://ns.rdf.link/<name>/example/<version>` | `.version/<name>/example/<version>.trig` |
 
 Never write or edit `.version/` by hand. Once a version is tagged, its files must keep matching their snapshots, so any later edit needs a new release.
 
@@ -85,7 +85,7 @@ It checks that:
    - `shapes.trig` holds a single graph named by its version IRI, which matches `<name>` and `versionInfo`;
    - `shapes.trig` imports the ontology at the same version;
    - after a first release, `shapes.trig` links to the previous release with `priorVersion` and a compatibility link;
-   - `example.trig` holds a single graph named `https://ns.rdf.link/<name>/<version>-example`;
+   - `example.trig` holds a single graph named `https://ns.rdf.link/<name>/example/<version>`;
    - the example data and the shapes' own header conform to the shapes;
    - if the version has snapshots, both files hold exactly their quads.
 3. **A release branch is prepared.** On `<name>/<version>`, `<name>` is at `<version>`, which is not tagged yet and has its snapshots.

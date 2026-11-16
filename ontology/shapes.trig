@@ -12,12 +12,12 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology/1.0.0-shapes> {
+<https://ns.rdf.link/ontology/shapes/1.0.0> {
     ## Ontology
     <https://ns.rdf.link/ontology/shapes>
         a owl:Ontology ;
         owl:imports <https://ns.rdf.link/ontology/1.0.0> ;
-        owl:versionIRI <https://ns.rdf.link/ontology/1.0.0-shapes> ;
+        owl:versionIRI <https://ns.rdf.link/ontology/shapes/1.0.0> ;
         rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
         ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
         ontology:creator [

@@ -6,11 +6,11 @@
 // 1. Every RDF file is TriG and parses.
 // 2. For every <name>/ folder, at version <version> of its shapes:
 //    - shapes.trig is a single graph named by its version IRI,
-//      https://ns.rdf.link/<name>/<version>-shapes, and imports the
+//      https://ns.rdf.link/<name>/shapes/<version>, and imports the
 //      ontology's version IRI https://ns.rdf.link/<name>/<version>;
 //    - after a first release, shapes.trig links to the previous release with
 //      priorVersion and backwardCompatibleWith or incompatibleWith;
-//    - example.trig is a single graph named https://ns.rdf.link/<name>/<version>-example;
+//    - example.trig is a single graph named https://ns.rdf.link/<name>/example/<version>;
 //    - the example data and the shapes' own header conform to the shapes;
 //    - if the version has snapshots, both files match them.
 // 3. On a release branch <name>/<version>: <name> is at <version>, which is

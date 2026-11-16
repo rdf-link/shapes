@@ -9,9 +9,9 @@
 //    owl:versionIRI, owl:imports, graph names and modified, plus priorVersion
 //    and a compatibility link to the previous release, if any. A new major
 //    version is incompatibleWith it, any other backwardCompatibleWith.
-// 3. Copies both files to .version/<name>/<version>-shapes.trig and
-//    -example.trig, replacing any earlier copy: the version is not released
-//    until the branch is merged.
+// 3. Copies both files to .version/<name>/shapes/<version>.trig and
+//    example/<version>.trig, replacing any earlier copy: the version is not
+//    released until the branch is merged.
 //
 // Usage, from the repository root: node .github/scripts/release.js [<name>/<version>]
 // Defaults to the current branch.
@@ -51,7 +51,7 @@ const shapesFile = path.join(name, "shapes.trig"), exampleFile = path.join(name,
 const base = esc(NS + name + "/");
 
 let shapes = edit(shapesFile, [
-    [new RegExp(`^<${base}[^>]*-shapes> \\{`, "m"), `<${now.shapes}> {`],
+    [new RegExp(`^<${base}shapes/[^>]*> \\{`, "m"), `<${now.shapes}> {`],
     [new RegExp(`owl:imports <${base}[^>]*>`), `owl:imports <${now.ontology}>`],
     [/owl:versionIRI <[^>]*>/, `owl:versionIRI <${now.shapes}>`],
     [/ontology:versionInfo "[^"]*"/, `ontology:versionInfo "${version}"`],
@@ -65,7 +65,7 @@ if (prior) {
         (_, indent, line) => `${indent}${line}${indent}ontology:priorVersion <${priorIRI}> ;\n${indent}ontology:${compatibility} <${priorIRI}> ;\n`);
 }
 const example = edit(exampleFile, [
-    [new RegExp(`^<${base}[^>]*-example> \\{`, "m"), `<${now.example}> {`],
+    [new RegExp(`^<${base}example/[^>]*> \\{`, "m"), `<${now.example}> {`],
 ]);
 
 fs.writeFileSync(shapesFile, shapes);
