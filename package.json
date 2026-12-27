@@ -1,0 +1,37 @@
+{
+  "name": "@rdf-link/shapes",
+  "version": "0.0.0",
+  "description": "SHACL shapes for the RDF Link ontologies",
+  "type": "module",
+  "exports": {
+    "./file": "./file/shapes.trig",
+    "./ontology": "./ontology/shapes.trig",
+    "./page": "./page/shapes.trig",
+    "./site": "./site/shapes.trig",
+    "./validation": "./validation/shapes.trig"
+  },
+  "files": [
+    "*/shapes.trig"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://shapes.rdf.link",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rdf-link/shapes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rdf-link/shapes/issues"
+  },
+  "keywords": [
+    "rdf",
+    "shacl",
+    "shapes",
+    "linked data"
+  ],
+  "contributors": [
+    "Matthieu Bosquet (https://github.com/matthieubosquet)"
+  ],
+  "license": "CC-BY-4.0"
+}

@@ -420,7 +420,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
             sh:maxCount 1 ;
             sh:datatype xsd:anyURI ;
-            sh:pattern "^(/([^\\s?#]*[^\\s?#/])?|https?://\\S+)$" ;
+            sh:pattern "^(/([^\\s?#]*[^\\s?#/])?|#[^\\s#]+|https?://\\S+)$" ;
         ], [
             sh:path page:version ;
             sh:name "version"@en, "version"@fr, "versión"@es, "versão"@pt ;

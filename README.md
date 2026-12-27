@@ -23,6 +23,22 @@ Only ontologies that define classes and properties have shapes.
 | [`validation/`](validation/README.md) | `https://shape.rdf.link/validation/0.1.0` | [`https://ns.rdf.link/validation/`](https://ontology.rdf.link/validation/validation.trig) | [`shapes.trig`](validation/shapes.trig) | [`example/`](validation/example/) | [`test-manifest.trig`](validation/test-manifest.trig) |
 
 
+## Use
+
+The npm package `@rdf-link/shapes` has the shapes of each ontology, by its name, as TriG files:
+
+```js
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { Parser } from 'n3'
+
+const file = fileURLToPath(import.meta.resolve('@rdf-link/shapes/page'))
+const quads = new Parser().parse(readFileSync(file, 'utf8'))
+```
+
+The quads are in a named graph. A validator that reads the default graph needs them there. Examples and tests are only in this repository.
+
+
 ## File layout
 
 Each folder mirrors an ontology folder in [rdf-link/ontology](https://github.com/rdf-link/ontology) and holds these TriG files:

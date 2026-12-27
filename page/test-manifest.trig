@@ -53,6 +53,16 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                 ] ;
             ]
             [
+                rdfs:label "The link to a place in the page example conforms" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/page-examples/link-to-place/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
                 rdfs:label "The recipes example conforms" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/page-examples/recipes/0.1.0> ;

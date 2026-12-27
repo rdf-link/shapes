@@ -118,7 +118,7 @@ Targets `page:Article`, `page:CollectionPage`, `page:Documentation`, `page:FeedP
 | `series` | any number, each an IRI of a `page:PageSeries` |
 | `tag` | any number, each an `rdf:langString` |
 | `translation` | any number, each an IRI of a page that states its `language` |
-| `url` | at most one `xsd:anyURI`, a path on the site, such as `/articles`, or a full address |
+| `url` | at most one `xsd:anyURI`, a path on the site, such as `/articles`, a place in the page that shows a link, such as `#body`, or a full address |
 | `version` | at most one `xsd:string` |
 
 

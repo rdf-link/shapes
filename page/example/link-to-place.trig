@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix page:            <https://ns.rdf.link/page/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: conforms, as a link can be to a place in the page that shows it
+<https://example.rdf.link/page-examples/link-to-place/0.1.0> {
+    <https://example.rdf.link/page-examples/link-to-place/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/page/0.1.0> .
+
+    ## Pages
+    <https://example.org/#link-top>
+        a page:Link ;
+        page:title "Back to top"@en ;
+        page:url "#body"^^xsd:anyURI ;
+    .
+}
