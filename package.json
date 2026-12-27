@@ -1,6 +1,6 @@
 {
   "name": "@rdf-link/shapes",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "SHACL shapes for the RDF Link ontologies",
   "type": "module",
   "exports": {
