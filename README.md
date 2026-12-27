@@ -104,12 +104,11 @@ Bumping an ontology's version therefore means bumping its shapes, examples and t
 
 ## Automated checks
 
-[`parse.mjs`](.github/scripts/parse.mjs) and [`validate.mjs`](.github/scripts/validate.mjs) run on every push and pull request ([`CI.yml`](.github/workflows/CI.yml)). To run them locally, with a copy of rdf-link/ontology next to this repository:
+[`parse.mjs`](.github/scripts/parse.mjs) and [`validate.mjs`](.github/scripts/validate.mjs) run on every push and pull request ([`ci.yml`](.github/workflows/ci.yml)). To run them locally, with a copy of rdf-link/ontology next to this repository:
 
 ```sh
-npm install --no-save n3@2 shacl-engine@1 @rdf-link/object@0.2 @rdf-link/shacl-test@0.1
-node .github/scripts/parse.mjs
-node .github/scripts/validate.mjs ../ontology
+npm install
+npm test
 ```
 
 `parse.mjs` checks that every RDF file Git tracks parses.
@@ -117,6 +116,8 @@ node .github/scripts/validate.mjs ../ontology
 `validate.mjs` runs every test manifest that an ontology links with `testManifest`, with [`shacl-engine`](https://github.com/rdf-ext/shacl-engine). It also runs in the CI of rdf-link/ontology.
 
 Each script exits with status 1 if a check fails.
+
+Publishing a GitHub release runs the same checks, then publishes the package to npm and GitHub Packages ([`cd.yml`](.github/workflows/cd.yml)). Set the `version` in `package.json` first.
 
 
 ## Licence

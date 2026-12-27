@@ -24,6 +24,11 @@
   "bugs": {
     "url": "https://github.com/rdf-link/shapes/issues"
   },
+  "scripts": {
+    "parse": "node .github/scripts/parse.mjs",
+    "validate": "node .github/scripts/validate.mjs",
+    "test": "npm run parse && npm run validate -- ../ontology"
+  },
   "keywords": [
     "rdf",
     "shacl",
@@ -33,5 +38,11 @@
   "contributors": [
     "Matthieu Bosquet (https://github.com/matthieubosquet)"
   ],
-  "license": "CC-BY-4.0"
+  "license": "CC-BY-4.0",
+  "devDependencies": {
+    "@rdf-link/object": "^0.2",
+    "@rdf-link/shacl-test": "^0.1",
+    "n3": "^2",
+    "shacl-engine": "^1"
+  }
 }
