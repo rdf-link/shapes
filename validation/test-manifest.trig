@@ -1,0 +1,124 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://ns.rdf.link/validation/>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+
+
+## Graph
+<https://test.rdf.link/validation/0.1.0> {
+    ## Manifest
+    <https://test.rdf.link/validation/0.1.0>
+        a :Manifest ;
+        rdfs:label "SHACL test suite for the RDF Link Validation ontology" ;
+        :entries (
+            ## Ontologies
+            [
+                rdfs:label "The validation ontology conforms to the ontology shapes" ;
+                :validation [
+                    :dataGraph <https://ns.rdf.link/validation/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+
+            ## Shapes
+            [
+                rdfs:label "The validation shapes conform to the ontology shapes" ;
+                :validation [
+                    :dataGraph <https://shape.rdf.link/validation/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+
+            ## Examples
+            [
+                rdfs:label "The recipe tests example conforms" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/validation-examples/recipe-tests/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/validation/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
+                rdfs:label "The menu tests example fails, as its manifest has no entries" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:ManifestShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/validation-examples/menu-tests-missing-entries/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/validation/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/menu-tests/> ;
+                        sh:resultPath :entries ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The pantry tests example fails, as its validation has no shapes graph" ;
+                rdfs:comment "The missing shapes graph fails the validation, which fails its test, which fails the manifest. The expected results have no sh:sourceShape: the source shapes are blank property shapes, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/validation-examples/pantry-tests-missing-shapes-graph/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/validation/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/pantry-tests/conforms-validation> ;
+                        sh:resultPath :shapesGraph ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+                    ], [
+                        sh:focusNode <https://example.org/pantry-tests/conforms> ;
+                        sh:resultPath :validation ;
+                        sh:value <https://example.org/pantry-tests/conforms-validation> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+                    ], [
+                        sh:focusNode <https://example.org/pantry-tests/> ;
+                        sh:resultPath ( :entries [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+                        sh:value <https://example.org/pantry-tests/conforms> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The kitchen tests example fails, as its test has no result" ;
+                rdfs:comment "The missing result fails the test, which fails the manifest. The expected results have no sh:sourceShape: the source shapes are blank property shapes, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/validation/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/kitchen-tests/conforms> ;
+                        sh:resultPath :result ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+                    ], [
+                        sh:focusNode <https://example.org/kitchen-tests/> ;
+                        sh:resultPath ( :entries [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+                        sh:value <https://example.org/kitchen-tests/conforms> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+        ) ;
+    .
+}

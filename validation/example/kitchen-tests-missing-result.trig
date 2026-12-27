@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix validation:      <https://ns.rdf.link/validation/>
+
+
+## Graph: fails TestShape, as its test has no result
+<https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0> {
+    <https://example.rdf.link/validation-examples/kitchen-tests-missing-result/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/validation/0.1.0> .
+
+    ## Manifest
+    <https://example.org/kitchen-tests/>
+        a validation:Manifest ;
+        rdfs:label "Kitchen tests" ;
+        validation:entries (
+            <https://example.org/kitchen-tests/conforms>
+        ) ;
+    .
+
+
+    ## Tests
+    <https://example.org/kitchen-tests/conforms>
+        rdfs:label "The kitchen data conforms to the kitchen shapes" ;
+        validation:validation [
+            validation:dataGraph <https://example.org/kitchen-data/1.0.0> ;
+            validation:shapesGraph <https://example.org/kitchen-shapes/1.0.0> ;
+        ] ;
+    .
+}

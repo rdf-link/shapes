@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails DeprecatedOntologyShape, as it is deprecated but does not say what replaces it
+<https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0> {
+    <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/larder/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/larder/> ;
+        rdfs:seeAlso <https://example.org/larder/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/larder/0.1.0> ;
+        owl:deprecated true ;
+        o:hasCurrentVersion <https://example.org/larder/0.1.0> ;
+        o:title "Larders"@en, "Garde-mangers"@fr, "Despensas"@es, "Despensas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe larders: their shelves."@en, "Définit les termes utilisés pour décrire des garde-mangers : leurs étagères."@fr, "Define los términos utilizados para describir despensas: sus estantes."@es, "Define os termos usados para descrever despensas: suas prateleiras."@pt ;
+        o:issued "2026-05-01"^^xsd:date ;
+        o:modified "2026-05-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "larder" ;
+        o:preferredNamespaceUri "https://example.org/larder/"^^xsd:anyURI ;
+    .
+}

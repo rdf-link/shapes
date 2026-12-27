@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails DeclaredLanguageTextShape, as it declares Portuguese but has no title in Portuguese
+<https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0> {
+    <https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/menu/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/menu/> ;
+        rdfs:seeAlso <https://example.org/menu/docs/> ;
+        owl:versionInfo "1.0.0" ;
+        owl:versionIRI <https://example.org/menu/1.0.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/menu/1.0.0> ;
+        o:title "Menus"@en, "Menus"@fr, "Menús"@es ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe menus: their courses and dishes."@en, "Définit les termes utilisés pour décrire des menus : leurs plats et leurs services."@fr, "Define los términos utilizados para describir menús: sus platos y tiempos."@es, "Define os termos usados para descrever cardápios: seus pratos e etapas."@pt ;
+        o:issued "2026-03-01"^^xsd:date ;
+        o:modified "2026-03-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "menu" ;
+        o:preferredNamespaceUri "https://example.org/menu/"^^xsd:anyURI ;
+    .
+}

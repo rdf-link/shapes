@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails OntologyShape, as its publisher has no name
+<https://example.rdf.link/ontology-examples/grocery-publisher-without-name/0.1.0> {
+    <https://example.rdf.link/ontology-examples/grocery-publisher-without-name/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/grocery/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/grocery/> ;
+        rdfs:seeAlso <https://example.org/grocery/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/grocery/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/grocery/0.1.0> ;
+        o:title "Groceries"@en, "Épiceries"@fr, "Tiendas de comestibles"@es, "Mercearias"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:publisher <https://example.org/grocery/publisher> ;
+        o:description "Defines the terms used to describe groceries: their aisles."@en, "Définit les termes utilisés pour décrire des épiceries : leurs rayons."@fr, "Define los términos utilizados para describir tiendas de comestibles: sus pasillos."@es, "Define os termos usados para descrever mercearias: seus corredores."@pt ;
+        o:issued "2026-05-01"^^xsd:date ;
+        o:modified "2026-05-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "grocery" ;
+        o:preferredNamespaceUri "https://example.org/grocery/"^^xsd:anyURI ;
+    .
+}

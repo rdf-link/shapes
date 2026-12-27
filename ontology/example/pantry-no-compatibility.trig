@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails OntologyShape, as it has a prior version but does not say whether it is backward compatible with it
+<https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0> {
+    <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/pantry/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/pantry/> ;
+        rdfs:seeAlso <https://example.org/pantry/docs/> ;
+        owl:versionInfo "2.0.0" ;
+        owl:versionIRI <https://example.org/pantry/2.0.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/pantry/2.0.0> ;
+        o:title "Pantry"@en, "Garde-manger"@fr, "Despensa"@es, "Despensa"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe a pantry: its ingredients and their quantities."@en, "Définit les termes utilisés pour décrire un garde-manger : ses ingrédients et leurs quantités."@fr, "Define los términos utilizados para describir una despensa: sus ingredientes y sus cantidades."@es, "Define os termos usados para descrever uma despensa: seus ingredientes e suas quantidades."@pt ;
+        o:issued "2026-02-01"^^xsd:date ;
+        o:modified "2026-09-01"^^xsd:date ;
+        o:priorVersion <https://example.org/pantry/1.0.0> ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "pantry" ;
+        o:preferredNamespaceUri "https://example.org/pantry/"^^xsd:anyURI ;
+    .
+}

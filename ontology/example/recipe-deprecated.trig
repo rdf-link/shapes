@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix dc:              <http://purl.org/dc/terms/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix recipe:          <https://example.org/recipe/>
+prefix schema:          <https://schema.org/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: version 1.0.0 of the recipe example, deprecated and replaced by version 1.1.0, whose prior version it is
+<https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> {
+    <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/recipe/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:seeAlso <https://example.org/recipe/docs/> ;
+        owl:versionInfo "1.0.0" ;
+        owl:versionIRI <https://example.org/recipe/1.0.0> ;
+        owl:deprecated true ;
+        o:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
+        o:isReplacedBy <https://example.org/recipe/1.1.0> ;
+        o:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe recipes: their ingredients."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients."@fr, "Define los términos utilizados para describir recetas: sus ingredientes."@es, "Define os termos usados para descrever receitas: seus ingredientes."@pt ;
+        o:issued "2026-01-10"^^xsd:date ;
+        o:modified "2026-06-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "recipe" ;
+        o:preferredNamespaceUri "https://example.org/recipe/"^^xsd:anyURI ;
+    .
+
+
+    ## Classes
+    recipe:Ingredient
+        a owl:Class ;
+        rdfs:subClassOf schema:Thing ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "Ingredient"@en, "Ingrédient"@fr, "Ingrediente"@es, "Ingrediente"@pt ;
+        rdfs:comment "A food used to prepare a recipe."@en, "Un aliment utilisé pour préparer une recette."@fr, "Un alimento utilizado para preparar una receta."@es, "Um alimento usado para preparar uma receita."@pt ;
+    .
+
+    recipe:Recipe
+        a owl:Class ;
+        rdfs:subClassOf schema:Recipe ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "Recipe"@en, "Recette"@fr, "Receta"@es, "Receita"@pt ;
+        rdfs:comment "A set of instructions for preparing a dish."@en, "Un ensemble d'instructions pour préparer un plat."@fr, "Un conjunto de instrucciones para preparar un plato."@es, "Um conjunto de instruções para preparar um prato."@pt ;
+    .
+
+
+    ## Properties
+    recipe:ingredient
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:hasPart ;
+        rdfs:domain recipe:Recipe ;
+        rdfs:range recipe:Ingredient ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "ingredient"@en, "ingrédient"@fr, "ingrediente"@es, "ingrediente"@pt ;
+        rdfs:comment "An ingredient used in a recipe."@en, "Un ingrédient utilisé dans une recette."@fr, "Un ingrediente utilizado en una receta."@es, "Um ingrediente usado em uma receita."@pt ;
+    .
+}

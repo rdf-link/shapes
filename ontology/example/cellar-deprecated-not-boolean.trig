@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails OntologyShape, as its deprecation status is not a boolean
+<https://example.rdf.link/ontology-examples/cellar-deprecated-not-boolean/0.1.0> {
+    <https://example.rdf.link/ontology-examples/cellar-deprecated-not-boolean/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/cellar/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/cellar/> ;
+        rdfs:seeAlso <https://example.org/cellar/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/cellar/0.1.0> ;
+        owl:deprecated "yes" ;
+        o:hasCurrentVersion <https://example.org/cellar/0.1.0> ;
+        o:title "Cellars"@en, "Caves"@fr, "Bodegas"@es, "Adegas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe cellars: their bottles."@en, "Définit les termes utilisés pour décrire des caves : leurs bouteilles."@fr, "Define los términos utilizados para describir bodegas: sus botellas."@es, "Define os termos usados para descrever adegas: suas garrafas."@pt ;
+        o:issued "2026-05-01"^^xsd:date ;
+        o:modified "2026-05-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "cellar" ;
+        o:preferredNamespaceUri "https://example.org/cellar/"^^xsd:anyURI ;
+    .
+}

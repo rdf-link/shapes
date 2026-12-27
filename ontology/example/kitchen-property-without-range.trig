@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix dc:              <http://purl.org/dc/terms/>
+prefix kitchen:         <https://example.org/kitchen/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails PropertyShape, as its property has no range
+<https://example.rdf.link/ontology-examples/kitchen-property-without-range/0.1.0> {
+    <https://example.rdf.link/ontology-examples/kitchen-property-without-range/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/kitchen/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/kitchen/> ;
+        rdfs:seeAlso <https://example.org/kitchen/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/kitchen/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/kitchen/0.1.0> ;
+        o:title "Kitchens"@en, "Cuisines"@fr, "Cocinas"@es, "Cozinhas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:description "Defines the terms used to describe kitchens: their appliances."@en, "Définit les termes utilisés pour décrire des cuisines : leurs appareils."@fr, "Define los términos utilizados para describir cocinas: sus electrodomésticos."@es, "Define os termos usados para descrever cozinhas: seus eletrodomésticos."@pt ;
+        o:issued "2026-04-01"^^xsd:date ;
+        o:modified "2026-04-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "kitchen" ;
+        o:preferredNamespaceUri "https://example.org/kitchen/"^^xsd:anyURI ;
+    .
+
+
+    ## Properties
+    kitchen:appliance
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:hasPart ;
+        rdfs:isDefinedBy <https://example.org/kitchen/> ;
+        rdfs:label "appliance"@en, "appareil"@fr, "electrodoméstico"@es, "eletrodoméstico"@pt ;
+        rdfs:comment "An appliance in a kitchen."@en, "Un appareil dans une cuisine."@fr, "Un electrodoméstico en una cocina."@es, "Um eletrodoméstico em uma cozinha."@pt ;
+    .
+}

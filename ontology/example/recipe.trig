@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix dc:              <http://purl.org/dc/terms/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix recipe:          <https://example.org/recipe/>
+prefix schema:          <https://schema.org/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://example.rdf.link/ontology-examples/recipe/0.1.0> {
+    <https://example.rdf.link/ontology-examples/recipe/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/recipe/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:seeAlso <https://example.org/recipe/docs/> ;
+        owl:versionInfo "1.1.0" ;
+        owl:versionIRI <https://example.org/recipe/1.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/recipe/1.1.0> ;
+        o:title "Recipes"@en, "Recettes"@fr, "Recetas"@es, "Receitas"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:contributor [
+            o:contributorName "Sam Dubois" ;
+        ] ;
+        o:publisher [
+            o:publisherName "Example Kitchen" ;
+        ] ;
+        o:description "Defines the terms used to describe recipes: their ingredients, steps and cooking times."@en, "Définit les termes utilisés pour décrire des recettes : leurs ingrédients, leurs étapes et leurs temps de cuisson."@fr, "Define los términos utilizados para describir recetas: sus ingredientes, pasos y tiempos de cocción."@es, "Define os termos usados para descrever receitas: seus ingredientes, etapas e tempos de preparo."@pt ;
+        o:created "2025-11-03"^^xsd:date ;
+        o:issued "2026-01-10"^^xsd:date ;
+        o:modified "2026-06-01"^^xsd:date ;
+        o:priorVersion <https://example.org/recipe/1.0.0> ;
+        o:backwardCompatibleWith <https://example.org/recipe/1.0.0> ;
+        o:replaces <https://example.org/recipe/1.0.0> ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Example Kitchen" ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "recipe" ;
+        o:preferredNamespaceUri "https://example.org/recipe/"^^xsd:anyURI ;
+        o:citation <https://example.org/recipe-specification/> ;
+    .
+
+
+    ## Classes
+    recipe:Ingredient
+        a owl:Class ;
+        rdfs:subClassOf schema:Thing ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "Ingredient"@en, "Ingrédient"@fr, "Ingrediente"@es, "Ingrediente"@pt ;
+        rdfs:comment "A food used to prepare a recipe."@en, "Un aliment utilisé pour préparer une recette."@fr, "Un alimento utilizado para preparar una receta."@es, "Um alimento usado para preparar uma receita."@pt ;
+    .
+
+    recipe:Recipe
+        a owl:Class ;
+        rdfs:subClassOf schema:Recipe ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "Recipe"@en, "Recette"@fr, "Receta"@es, "Receita"@pt ;
+        rdfs:comment "A set of instructions for preparing a dish."@en, "Un ensemble d'instructions pour préparer un plat."@fr, "Un conjunto de instrucciones para preparar un plato."@es, "Um conjunto de instruções para preparar um prato."@pt ;
+    .
+
+
+    ## Properties
+    recipe:cookingTime
+        a owl:DatatypeProperty ;
+        rdfs:subPropertyOf schema:cookTime ;
+        rdfs:domain recipe:Recipe ;
+        rdfs:range xsd:duration ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "cooking time"@en, "temps de cuisson"@fr, "tiempo de cocción"@es, "tempo de cozimento"@pt ;
+        rdfs:comment "The time it takes to cook a recipe."@en, "Le temps nécessaire pour cuire une recette."@fr, "El tiempo necesario para cocinar una receta."@es, "O tempo necessário para cozinhar uma receita."@pt ;
+    .
+
+    recipe:ingredient
+        a owl:ObjectProperty ;
+        rdfs:subPropertyOf dc:hasPart ;
+        rdfs:domain recipe:Recipe ;
+        rdfs:range recipe:Ingredient ;
+        rdfs:isDefinedBy <https://example.org/recipe/> ;
+        rdfs:label "ingredient"@en, "ingrédient"@fr, "ingrediente"@es, "ingrediente"@pt ;
+        rdfs:comment "An ingredient used in a recipe."@en, "Un ingrédient utilisé dans une recette."@fr, "Un ingrediente utilizado en una receta."@es, "Um ingrediente usado em uma receita."@pt ;
+    .
+}

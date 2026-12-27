@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://shape.rdf.link/validation/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix validation:      <https://ns.rdf.link/validation/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://shape.rdf.link/validation/0.1.0> {
+    ## Ontology
+    <https://shape.rdf.link/validation/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://shape.rdf.link/validation/> ;
+        rdfs:seeAlso <https://shapes.rdf.link/validation/> ;
+        owl:imports <https://ns.rdf.link/validation/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://shape.rdf.link/validation/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://shape.rdf.link/validation/0.1.0> ;
+        o:title "Shapes for validating data in RDF Link"@en, "Formes pour valider des données avec RDF Link"@fr, "Formas para validar datos con RDF Link"@es, "Formas para validar dados com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
+        ] ;
+        o:description "SHACL shapes that check test manifests and their tests."@en, "Des formes SHACL qui vérifient les manifestes de tests et leurs tests."@fr, "Formas SHACL que comprueban los manifiestos de pruebas y sus pruebas."@es, "Formas SHACL que verificam os manifestos de testes e seus testes."@pt ;
+        o:created "2026-12-20"^^xsd:date ;
+        o:issued "2026-12-20"^^xsd:date ;
+        o:modified "2026-12-22"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "validation-shapes" ;
+        o:preferredNamespaceUri "https://shape.rdf.link/validation/"^^xsd:anyURI ;
+    .
+
+
+    ## Shapes
+    :ManifestShape
+        a sh:NodeShape ;
+        sh:targetClass validation:Manifest ;
+        sh:targetSubjectsOf validation:entries ;
+        rdfs:isDefinedBy <https://shape.rdf.link/validation/> ;
+        rdfs:label "Manifest shape"@en, "Forme de manifeste"@fr, "Forma de manifiesto"@es, "Forma de manifesto"@pt ;
+        rdfs:comment "The constraints on the description of a test manifest."@en, "Les contraintes sur la description d'un manifeste de tests."@fr, "Las restricciones sobre la descripción de un manifiesto de pruebas."@es, "As restrições sobre a descrição de um manifesto de testes."@pt ;
+        sh:property [
+            sh:path validation:entries ;
+            sh:name "entries"@en, "entrées"@fr, "entradas"@es, "entradas"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+        sh:property [
+            sh:path ( validation:entries [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:name "tests"@en, "tests"@fr, "pruebas"@es, "testes"@pt ;
+            sh:node :TestShape ;
+        ] ;
+    .
+
+    :TestShape
+        a sh:NodeShape ;
+        sh:targetClass validation:Test ;
+        sh:targetSubjectsOf
+            validation:result,
+            validation:validation ;
+        rdfs:isDefinedBy <https://shape.rdf.link/validation/> ;
+        rdfs:label "Test shape"@en, "Forme de test"@fr, "Forma de prueba"@es, "Forma de teste"@pt ;
+        rdfs:comment "The constraints on the description of a test."@en, "Les contraintes sur la description d'un test."@fr, "Las restricciones sobre la descripción de una prueba."@es, "As restrições sobre a descrição de um teste."@pt ;
+        sh:property [
+            sh:path validation:validation ;
+            sh:name "validation"@en, "validation"@fr, "validación"@es, "validação"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:node :ValidationShape ;
+        ] ;
+        sh:property [
+            sh:path validation:result ;
+            sh:name "result"@en, "résultat"@fr, "resultado"@es, "resultado"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+        ] ;
+    .
+
+    :ValidationShape
+        a sh:NodeShape ;
+        sh:targetClass validation:Validation ;
+        sh:targetSubjectsOf
+            validation:dataGraph,
+            validation:shapesGraph ;
+        rdfs:isDefinedBy <https://shape.rdf.link/validation/> ;
+        rdfs:label "Validation shape"@en, "Forme de validation"@fr, "Forma de validación"@es, "Forma de validação"@pt ;
+        rdfs:comment "The constraints on the description of a validation."@en, "Les contraintes sur la description d'une validation."@fr, "Las restricciones sobre la descripción de una validación."@es, "As restrições sobre a descrição de uma validação."@pt ;
+        sh:property [
+            sh:path validation:dataGraph ;
+            sh:name "data graph"@en, "graphe de données"@fr, "grafo de datos"@es, "grafo de dados"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ] ;
+        sh:property [
+            sh:path validation:shapesGraph ;
+            sh:name "shapes graph"@en, "graphe de formes"@fr, "grafo de formas"@es, "grafo de formas"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ] ;
+    .
+}

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix validation:      <https://ns.rdf.link/validation/>
+
+
+## Graph
+<https://example.rdf.link/validation-examples/recipe-tests/0.1.0> {
+    <https://example.rdf.link/validation-examples/recipe-tests/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/validation/0.1.0> .
+
+    ## Manifest
+    <https://example.org/recipe-tests/>
+        a validation:Manifest ;
+        rdfs:label "Recipe tests" ;
+        validation:entries (
+            [
+                rdfs:label "The recipe data conforms to the recipe shapes" ;
+                validation:validation [
+                    validation:dataGraph <https://example.org/recipe-data/1.1.0> ;
+                    validation:shapesGraph <https://example.org/recipe-shapes/1.1.0> ;
+                ] ;
+                validation:result [
+                    sh:conforms true ;
+                ] ;
+            ]
+        ) ;
+    .
+}

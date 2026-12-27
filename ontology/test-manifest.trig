@@ -1,0 +1,273 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://ns.rdf.link/validation/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix shapes:          <https://shape.rdf.link/ontology/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://test.rdf.link/ontology/0.1.0> {
+    ## Manifest
+    <https://test.rdf.link/ontology/0.1.0>
+        a :Manifest ;
+        rdfs:label "SHACL test suite for the RDF Link Ontology ontology" ;
+        :entries (
+            ## Ontologies
+            [
+                rdfs:label "The root ontology conforms to the ontology shapes" ;
+                :validation [
+                    :dataGraph <https://ns.rdf.link/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
+                rdfs:label "The ontology for defining ontologies conforms to its shapes" ;
+                :validation [
+                    :dataGraph <https://ns.rdf.link/ontology/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+
+            ## Shapes
+            [
+                rdfs:label "The ontology shapes conform to themselves" ;
+                :validation [
+                    :dataGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+
+            ## Examples
+            [
+                rdfs:label "The recipe example conforms" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/recipe/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
+                rdfs:label "The deprecated recipe example conforms, as it points to the version that replaces it" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/recipe-deprecated/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms true ;
+                ] ;
+            ]
+            [
+                rdfs:label "The menu example fails, as it declares Portuguese but has no title in Portuguese" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/menu-missing-title/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/menu/> ;
+                        sh:resultPath o:title ;
+                        sh:value <http://publications.europa.eu/resource/authority/language/POR> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+                        sh:sourceShape shapes:DeclaredLanguageTextShape ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The pantry example fails, as it has a prior version but does not say whether it is backward compatible with it" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/pantry-no-compatibility/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/pantry/> ;
+                        sh:value <https://example.org/pantry/> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                        sh:sourceShape shapes:OntologyShape ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The kitchen example fails, as its property has no range" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:PropertyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/kitchen-property-without-range/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/kitchen/appliance> ;
+                        sh:resultPath rdfs:range ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The larder example fails, as it is deprecated but does not say what replaces it" ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/larder-deprecated-without-replacement/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/larder/> ;
+                        sh:value <https://example.org/larder/> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
+                        sh:sourceShape shapes:DeprecatedOntologyShape ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The cellar example fails, as its deprecation status is not a boolean" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/cellar-deprecated-not-boolean/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/cellar/> ;
+                        sh:resultPath owl:deprecated ;
+                        sh:value "yes" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The bakery example fails, as its contributor has no name" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/bakery-contributor-without-name/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/bakery/> ;
+                        sh:resultPath o:contributor ;
+                        sh:value <https://example.org/bakery/contributor> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The grocery example fails, as its publisher has no name" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/grocery-publisher-without-name/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/grocery/> ;
+                        sh:resultPath o:publisher ;
+                        sh:value <https://example.org/grocery/publisher> ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The oven example fails, as it was created after it was issued" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/oven-created-after-issued/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/oven/> ;
+                        sh:resultPath o:created ;
+                        sh:value "2026-05-02"^^xsd:date ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:LessThanOrEqualsConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The tableware example fails, as its copyright notice has a language tag" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/tableware-copyright-notice-with-language/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/tableware/> ;
+                        sh:resultPath o:copyrightNotice ;
+                        sh:value "© 2026 Alex Martin"@en ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The spice example fails, as its citation is text, not an IRI" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/spice-citation-not-iri/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/spice/> ;
+                        sh:resultPath o:citation ;
+                        sh:value "The spice specification" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
+                rdfs:label "The utensil example fails, as what it replaces is text, not an IRI" ;
+                rdfs:comment "The expected result has no sh:sourceShape: the source shape is a blank property shape of shapes:OntologyShape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/ontology-examples/utensil-replaces-not-iri/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/ontology/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/utensil/> ;
+                        sh:resultPath o:replaces ;
+                        sh:value "The cutlery ontology" ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+        ) ;
+    .
+}

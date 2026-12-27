@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix validation:      <https://ns.rdf.link/validation/>
+
+
+## Graph: fails ValidationShape, as its validation has no shapes graph
+<https://example.rdf.link/validation-examples/pantry-tests-missing-shapes-graph/0.1.0> {
+    <https://example.rdf.link/validation-examples/pantry-tests-missing-shapes-graph/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/validation/0.1.0> .
+
+    ## Manifest
+    <https://example.org/pantry-tests/>
+        a validation:Manifest ;
+        rdfs:label "Pantry tests" ;
+        validation:entries (
+            <https://example.org/pantry-tests/conforms>
+        ) ;
+    .
+
+
+    ## Tests
+    <https://example.org/pantry-tests/conforms>
+        rdfs:label "The pantry data conforms to the pantry shapes" ;
+        validation:validation <https://example.org/pantry-tests/conforms-validation> ;
+        validation:result [
+            sh:conforms true ;
+        ] ;
+    .
+
+    <https://example.org/pantry-tests/conforms-validation>
+        validation:dataGraph <https://example.org/pantry-data/1.0.0> ;
+    .
+}

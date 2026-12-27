@@ -2,54 +2,265 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
-prefix :                <https://ns.rdf.link/ontology/shapes/>
-prefix ontology:        <https://ns.rdf.link/ontology/>
+prefix :                <https://shape.rdf.link/ontology/>
+prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
 prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix vann:            <http://purl.org/vocab/vann/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
 ## Graph
-<https://ns.rdf.link/ontology/shapes/1.0.0> {
+<https://shape.rdf.link/ontology/0.1.0> {
     ## Ontology
-    <https://ns.rdf.link/ontology/shapes>
+    <https://shape.rdf.link/ontology/>
         a owl:Ontology ;
-        owl:imports <https://ns.rdf.link/ontology/1.0.0> ;
-        owl:versionIRI <https://ns.rdf.link/ontology/shapes/1.0.0> ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
-        ontology:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
-        ontology:creator [
-            ontology:creatorName "Matthieu Bosquet" ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:seeAlso <https://shapes.rdf.link/ontology/> ;
+        owl:imports <https://ns.rdf.link/ontology/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://shape.rdf.link/ontology/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://shape.rdf.link/ontology/0.1.0> ;
+        o:title "Shapes for defining ontologies in RDF Link"@en, "Formes pour définir des ontologies avec RDF Link"@fr, "Formas para definir ontologías con RDF Link"@es, "Formas para definir ontologias com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
         ] ;
-        ontology:description "SHACL shapes that check the description of an RDF Link ontology: its title, creator, version, licence and languages."@en, "Des formes SHACL qui vérifient la description d'une ontologie RDF Link : son titre, son créateur, sa version, sa licence et ses langues."@fr, "Formas SHACL que comprueban la descripción de una ontología de RDF Link: su título, su creador, su versión, su licencia y sus idiomas."@es, "Formas SHACL que verificam a descrição de uma ontologia do RDF Link: seu título, seu criador, sua versão, sua licença e seus idiomas."@pt ;
-        ontology:issued "2026-11-15"^^xsd:date ;
-        ontology:modified "2026-11-15"^^xsd:date ;
-        ontology:versionInfo "1.0.0" ;
-        ontology:license <https://creativecommons.org/licenses/by/4.0/> ;
-        ontology:language
+        o:description "SHACL shapes that check an RDF Link ontology: its description, its classes and properties, and its shapes."@en, "Des formes SHACL qui vérifient une ontologie RDF Link : sa description, ses classes et propriétés, et ses formes."@fr, "Formas SHACL que comprueban una ontología de RDF Link: su descripción, sus clases y propiedades, y sus formas."@es, "Formas SHACL que verificam uma ontologia do RDF Link: sua descrição, suas classes e propriedades, e suas formas."@pt ;
+        o:created "2026-12-20"^^xsd:date ;
+        o:issued "2026-12-20"^^xsd:date ;
+        o:modified "2026-12-22"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
             <http://publications.europa.eu/resource/authority/language/ENG>,
             <http://publications.europa.eu/resource/authority/language/FRA>,
             <http://publications.europa.eu/resource/authority/language/SPA>,
             <http://publications.europa.eu/resource/authority/language/POR> ;
-        ontology:preferredNamespacePrefix "ontology-shapes" ;
-        ontology:preferredNamespaceUri "https://ns.rdf.link/ontology/shapes/"^^xsd:anyURI ;
-        rdfs:seeAlso <https://shapes.rdf.link/ontology/> ;
+        o:preferredNamespacePrefix "ontology-shapes" ;
+        o:preferredNamespaceUri "https://shape.rdf.link/ontology/"^^xsd:anyURI ;
+        sh:declare [
+            sh:prefix "o" ;
+            sh:namespace "https://ns.rdf.link/ontology/"^^xsd:anyURI ;
+        ] ;
     .
 
 
     ## Shapes
+    :ClassShape
+        a sh:NodeShape ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        sh:targetClass owl:Class ;
+        rdfs:label "Class shape"@en, "Forme de classe"@fr, "Forma de clase"@es, "Forma de classe"@pt ;
+        rdfs:comment "The constraints on the definition of a class."@en, "Les contraintes sur la définition d'une classe."@fr, "Las restricciones sobre la definición de una clase."@es, "As restrições sobre a definição de uma classe."@pt ;
+        sh:property [
+            sh:path rdfs:subClassOf ;
+            sh:name "subclass of"@en, "sous-classe de"@fr, "subclase de"@es, "subclasse de"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ] ;
+    .
+
+    :DeclaredLanguageTextShape
+        a sh:NodeShape ;
+        sh:targetSubjectsOf o:language ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Declared language text shape"@en, "Forme de texte des langues déclarées"@fr, "Forma de texto de los idiomas declarados"@es, "Forma de texto dos idiomas declarados"@pt ;
+        rdfs:comment "The constraints on the text of an ontology in each language it declares."@en, "Les contraintes sur le texte d'une ontologie dans chaque langue qu'elle déclare."@fr, "Las restricciones sobre el texto de una ontología en cada idioma que declara."@es, "As restrições sobre o texto de uma ontologia em cada idioma que declara."@pt ;
+        sh:sparql [
+            a sh:SPARQLConstraint ;
+            sh:message "The ontology declares {?value} but has no {?path} in that language."@en, "L'ontologie déclare {?value} mais n'a pas de {?path} dans cette langue."@fr, "La ontología declara {?value} pero no tiene {?path} en ese idioma."@es, "A ontologia declara {?value} mas não tem {?path} nesse idioma."@pt ;
+            sh:prefixes <https://shape.rdf.link/ontology/> ;
+            sh:select """
+                SELECT $this ?path ?value
+                WHERE {
+                    $this o:language ?value .
+                    VALUES (?value ?tag) {
+                        (<http://publications.europa.eu/resource/authority/language/AMH> "am")
+                        (<http://publications.europa.eu/resource/authority/language/ARA> "ar")
+                        (<http://publications.europa.eu/resource/authority/language/BEN> "bn")
+                        (<http://publications.europa.eu/resource/authority/language/BUL> "bg")
+                        (<http://publications.europa.eu/resource/authority/language/CES> "cs")
+                        (<http://publications.europa.eu/resource/authority/language/DAN> "da")
+                        (<http://publications.europa.eu/resource/authority/language/DEU> "de")
+                        (<http://publications.europa.eu/resource/authority/language/ELL> "el")
+                        (<http://publications.europa.eu/resource/authority/language/ENG> "en")
+                        (<http://publications.europa.eu/resource/authority/language/EST> "et")
+                        (<http://publications.europa.eu/resource/authority/language/FAS> "fa")
+                        (<http://publications.europa.eu/resource/authority/language/FIL> "fil")
+                        (<http://publications.europa.eu/resource/authority/language/FIN> "fi")
+                        (<http://publications.europa.eu/resource/authority/language/FRA> "fr")
+                        (<http://publications.europa.eu/resource/authority/language/GLE> "ga")
+                        (<http://publications.europa.eu/resource/authority/language/GUJ> "gu")
+                        (<http://publications.europa.eu/resource/authority/language/HAU> "ha")
+                        (<http://publications.europa.eu/resource/authority/language/HIN> "hi")
+                        (<http://publications.europa.eu/resource/authority/language/HRV> "hr")
+                        (<http://publications.europa.eu/resource/authority/language/HUN> "hu")
+                        (<http://publications.europa.eu/resource/authority/language/IND> "id")
+                        (<http://publications.europa.eu/resource/authority/language/ITA> "it")
+                        (<http://publications.europa.eu/resource/authority/language/JAV> "jv")
+                        (<http://publications.europa.eu/resource/authority/language/JPN> "ja")
+                        (<http://publications.europa.eu/resource/authority/language/KAN> "kn")
+                        (<http://publications.europa.eu/resource/authority/language/KOR> "ko")
+                        (<http://publications.europa.eu/resource/authority/language/LAV> "lv")
+                        (<http://publications.europa.eu/resource/authority/language/LIT> "lt")
+                        (<http://publications.europa.eu/resource/authority/language/MAL> "ml")
+                        (<http://publications.europa.eu/resource/authority/language/MAR> "mr")
+                        (<http://publications.europa.eu/resource/authority/language/MLT> "mt")
+                        (<http://publications.europa.eu/resource/authority/language/MSA> "ms")
+                        (<http://publications.europa.eu/resource/authority/language/MYA> "my")
+                        (<http://publications.europa.eu/resource/authority/language/NLD> "nl")
+                        (<http://publications.europa.eu/resource/authority/language/ORI> "or")
+                        (<http://publications.europa.eu/resource/authority/language/PAN> "pa")
+                        (<http://publications.europa.eu/resource/authority/language/POL> "pl")
+                        (<http://publications.europa.eu/resource/authority/language/POR> "pt")
+                        (<http://publications.europa.eu/resource/authority/language/PUS> "ps")
+                        (<http://publications.europa.eu/resource/authority/language/RON> "ro")
+                        (<http://publications.europa.eu/resource/authority/language/RUS> "ru")
+                        (<http://publications.europa.eu/resource/authority/language/SLK> "sk")
+                        (<http://publications.europa.eu/resource/authority/language/SLV> "sl")
+                        (<http://publications.europa.eu/resource/authority/language/SPA> "es")
+                        (<http://publications.europa.eu/resource/authority/language/SWA> "sw")
+                        (<http://publications.europa.eu/resource/authority/language/SWE> "sv")
+                        (<http://publications.europa.eu/resource/authority/language/TAM> "ta")
+                        (<http://publications.europa.eu/resource/authority/language/TEL> "te")
+                        (<http://publications.europa.eu/resource/authority/language/TGL> "tl")
+                        (<http://publications.europa.eu/resource/authority/language/THA> "th")
+                        (<http://publications.europa.eu/resource/authority/language/TUR> "tr")
+                        (<http://publications.europa.eu/resource/authority/language/UKR> "uk")
+                        (<http://publications.europa.eu/resource/authority/language/URD> "ur")
+                        (<http://publications.europa.eu/resource/authority/language/UZB> "uz")
+                        (<http://publications.europa.eu/resource/authority/language/VIE> "vi")
+                        (<http://publications.europa.eu/resource/authority/language/YOR> "yo")
+                        (<http://publications.europa.eu/resource/authority/language/ZHO> "zh")
+                    }
+                    VALUES ?path { o:title o:description }
+                    FILTER NOT EXISTS {
+                        $this ?path ?text .
+                        FILTER (langMatches(lang(?text), ?tag))
+                    }
+                }
+            """ ;
+        ] ;
+    .
+
+    :DeprecatedOntologyShape
+        a sh:NodeShape ;
+        sh:targetClass owl:Ontology ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Deprecated ontology shape"@en, "Forme d'ontologie obsolète"@fr, "Forma de ontología obsoleta"@es, "Forma de ontologia obsoleta"@pt ;
+        rdfs:comment "The constraints on a deprecated ontology."@en, "Les contraintes sur une ontologie obsolète."@fr, "Las restricciones sobre una ontología obsoleta."@es, "As restrições sobre uma ontologia obsoleta."@pt ;
+        sh:message "A deprecated ontology must state what replaces it."@en, "Une ontologie obsolète doit indiquer ce qui la remplace."@fr, "Una ontología obsoleta debe indicar qué la reemplaza."@es, "Uma ontologia obsoleta deve indicar o que a substitui."@pt ;
+        sh:or (
+            [ sh:not [ sh:path owl:deprecated ; sh:hasValue true ] ]
+            [ sh:path o:isReplacedBy ; sh:minCount 1 ]
+        ) ;
+    .
+
+    :NodeShapeShape
+        a sh:NodeShape ;
+        sh:targetClass sh:NodeShape ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Node shape shape"@en, "Forme de forme de nœud"@fr, "Forma de forma de nodo"@es, "Forma de forma de nó"@pt ;
+        rdfs:comment "The constraints on the definition of a node shape."@en, "Les contraintes sur la définition d'une forme de nœud."@fr, "Las restricciones sobre la definición de una forma de nodo."@es, "As restrições sobre a definição de uma forma de nó."@pt ;
+        sh:property [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ] ;
+    .
+
+    :OntologyContributorShape
+        a sh:NodeShape ;
+        sh:targetClass o:OntologyContributor ;
+        sh:targetSubjectsOf o:contributorName ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Ontology contributor shape"@en, "Forme de contributeur à une ontologie"@fr, "Forma de colaborador de ontología"@es, "Forma de colaborador de ontologia"@pt ;
+        rdfs:comment "The constraints on the description of an ontology contributor."@en, "Les contraintes sur la description d'un contributeur à une ontologie."@fr, "Las restricciones sobre la descripción de un colaborador de una ontología."@es, "As restrições sobre a descrição de um colaborador de uma ontologia."@pt ;
+        sh:property [
+            sh:path o:contributorName ;
+            sh:name "contributor name"@en, "nom du contributeur"@fr, "nombre del colaborador"@es, "nome do colaborador"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:minLength 1 ;
+        ] ;
+    .
+
     :OntologyCreatorShape
         a sh:NodeShape ;
-        sh:targetClass ontology:OntologyCreator ;
-        sh:targetSubjectsOf ontology:creatorName ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
+        sh:targetClass o:OntologyCreator ;
+        sh:targetSubjectsOf o:creatorName ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
         rdfs:label "Ontology creator shape"@en, "Forme de créateur d'ontologie"@fr, "Forma de creador de ontología"@es, "Forma de criador de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology creator."@en, "Les contraintes sur la description du créateur d'une ontologie."@fr, "Las restricciones sobre la descripción del creador de una ontología."@es, "As restrições sobre a descrição do criador de uma ontologia."@pt ;
         sh:property [
-            sh:path ontology:creatorName ;
+            sh:path o:creatorName ;
             sh:name "creator name"@en, "nom du créateur"@fr, "nombre del creador"@es, "nome do criador"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:minLength 1 ;
+        ] ;
+    .
+
+    :OntologyPublisherShape
+        a sh:NodeShape ;
+        sh:targetClass o:OntologyPublisher ;
+        sh:targetSubjectsOf o:publisherName ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Ontology publisher shape"@en, "Forme d'éditeur d'ontologie"@fr, "Forma de editor de ontología"@es, "Forma de editor de ontologia"@pt ;
+        rdfs:comment "The constraints on the description of an ontology publisher."@en, "Les contraintes sur la description d'un éditeur d'ontologie."@fr, "Las restricciones sobre la descripción de un editor de una ontología."@es, "As restrições sobre a descrição de um editor de uma ontologia."@pt ;
+        sh:property [
+            sh:path o:publisherName ;
+            sh:name "publisher name"@en, "nom de l'éditeur"@fr, "nombre del editor"@es, "nome do editor"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
@@ -59,29 +270,38 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
     :OntologyShape
         a sh:NodeShape ;
-        sh:targetClass ontology:Ontology ;
+        sh:targetClass o:Ontology ;
         sh:targetSubjectsOf
-            ontology:backwardCompatibleWith,
-            ontology:creator,
-            ontology:description,
-            ontology:incompatibleWith,
-            ontology:issued,
-            ontology:language,
-            ontology:license,
-            ontology:modified,
-            ontology:preferredNamespacePrefix,
-            ontology:preferredNamespaceUri,
-            ontology:priorVersion,
-            ontology:title,
-            ontology:versionInfo ;
-        rdfs:isDefinedBy <https://ns.rdf.link/ontology/shapes> ;
+            o:backwardCompatibleWith,
+            o:citation,
+            o:contributor,
+            o:copyrightNotice,
+            o:created,
+            o:creator,
+            o:description,
+            o:example,
+            o:hasCurrentVersion,
+            o:incompatibleWith,
+            o:isReplacedBy,
+            o:issued,
+            o:language,
+            o:license,
+            o:modified,
+            o:preferredNamespacePrefix,
+            o:preferredNamespaceUri,
+            o:priorVersion,
+            o:publisher,
+            o:replaces,
+            o:testManifest,
+            o:title ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
         rdfs:label "Ontology shape"@en, "Forme d'ontologie"@fr, "Forma de ontología"@es, "Forma de ontologia"@pt ;
         rdfs:comment "The constraints on the description of an ontology."@en, "Les contraintes sur la description d'une ontologie."@fr, "Las restricciones sobre la descripción de una ontología."@es, "As restrições sobre a descrição de uma ontologia."@pt ;
         sh:message "An ontology with a prior version must state whether it is backward compatible with it."@en, "Une ontologie qui a une version précédente doit indiquer si elle est rétrocompatible avec elle."@fr, "Una ontología con una versión anterior debe indicar si es retrocompatible con ella."@es, "Uma ontologia com uma versão anterior deve indicar se é retrocompatível com ela."@pt ;
         sh:or (
-            [ sh:path ontology:priorVersion ; sh:maxCount 0 ]
-            [ sh:path ontology:backwardCompatibleWith ; sh:minCount 1 ]
-            [ sh:path ontology:incompatibleWith ; sh:minCount 1 ]
+            [ sh:path o:priorVersion ; sh:maxCount 0 ]
+            [ sh:path o:backwardCompatibleWith ; sh:minCount 1 ]
+            [ sh:path o:incompatibleWith ; sh:minCount 1 ]
         ) ;
         sh:property [
             sh:path rdf:type ;
@@ -98,87 +318,209 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:title ;
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path o:hasCurrentVersion ;
+            sh:name "has current version"@en, "a pour version actuelle"@fr, "tiene como versión actual"@es, "tem como versão atual"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
             sh:minCount 1 ;
             sh:datatype rdf:langString ;
             sh:uniqueLang true ;
         ], [
-            sh:path ontology:creator ;
+            sh:path o:creator ;
             sh:name "creator"@en, "créateur"@fr, "creador"@es, "criador"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:BlankNodeOrIRI ;
             sh:node :OntologyCreatorShape ;
         ], [
-            sh:path ontology:description ;
+            sh:path o:contributor ;
+            sh:name "contributor"@en, "contributeur"@fr, "colaborador"@es, "colaborador"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:node :OntologyContributorShape ;
+        ], [
+            sh:path o:publisher ;
+            sh:name "publisher"@en, "éditeur"@fr, "editor"@es, "editor"@pt ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:node :OntologyPublisherShape ;
+        ], [
+            sh:path o:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
             sh:minCount 1 ;
             sh:datatype rdf:langString ;
             sh:uniqueLang true ;
         ], [
-            sh:path ontology:issued ;
+            sh:path o:example ;
+            sh:name "example"@en, "exemple"@fr, "ejemplo"@es, "exemplo"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:testManifest ;
+            sh:name "test manifest"@en, "manifeste de tests"@fr, "manifiesto de pruebas"@es, "manifesto de testes"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:citation ;
+            sh:name "citation"@en, "citation"@fr, "cita"@es, "citação"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:created ;
+            sh:name "created"@en, "date de création"@fr, "fecha de creación"@es, "data de criação"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:date ;
+            sh:lessThanOrEquals o:issued ;
+        ], [
+            sh:path o:issued ;
             sh:name "issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:date ;
-            sh:lessThanOrEquals ontology:modified ;
+            sh:lessThanOrEquals o:modified ;
         ], [
-            sh:path ontology:modified ;
+            sh:path o:modified ;
             sh:name "modified"@en, "date de modification"@fr, "fecha de modificación"@es, "data de modificação"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:date ;
         ], [
-            sh:path ontology:versionInfo ;
+            sh:path owl:versionInfo ;
             sh:name "version info"@en, "information de version"@fr, "información de versión"@es, "informações de versão"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
             sh:pattern "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" ;
         ], [
-            sh:path ontology:license ;
+            sh:path o:license ;
             sh:name "licence"@en, "licence"@fr, "licencia"@es, "licença"@pt ;
             sh:maxCount 1 ;
             sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
         ], [
-            sh:path ontology:language ;
+            sh:path o:copyrightNotice ;
+            sh:name "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+        ], [
+            sh:path o:language ;
             sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
             sh:pattern "^http://publications\\.europa\\.eu/resource/authority/language/[0-9A-Z_]+$" ;
         ], [
-            sh:path ontology:preferredNamespacePrefix ;
+            sh:path o:preferredNamespacePrefix ;
             sh:name "preferred namespace prefix"@en, "préfixe d'espace de noms préféré"@fr, "prefijo de espacio de nombres preferido"@es, "prefixo preferencial do espaço de nomes"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
             sh:pattern "^[A-Za-z]([A-Za-z0-9_.-]*[A-Za-z0-9_-])?$" ;
         ], [
-            sh:path ontology:preferredNamespaceUri ;
+            sh:path o:preferredNamespaceUri ;
             sh:name "preferred namespace URI"@en, "URI d'espace de noms préféré"@fr, "URI de espacio de nombres preferido"@es, "URI preferencial do espaço de nomes"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:datatype xsd:anyURI ;
             sh:pattern "^https?://.*/$" ;
         ], [
-            sh:path ontology:priorVersion ;
+            sh:path o:priorVersion ;
             sh:name "prior version"@en, "version précédente"@fr, "versión anterior"@es, "versão anterior"@pt ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
         ], [
-            sh:path ontology:backwardCompatibleWith ;
+            sh:path o:backwardCompatibleWith ;
             sh:name "backward compatible with"@en, "rétrocompatible avec"@fr, "retrocompatible con"@es, "retrocompatível com"@pt ;
             sh:nodeKind sh:IRI ;
-            sh:disjoint ontology:incompatibleWith ;
+            sh:disjoint o:incompatibleWith ;
         ], [
-            sh:path ontology:incompatibleWith ;
+            sh:path o:incompatibleWith ;
             sh:name "incompatible with"@en, "incompatible avec"@fr, "incompatible con"@es, "incompatível com"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:isReplacedBy ;
+            sh:name "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path o:replaces ;
+            sh:name "replaces"@en, "remplace"@fr, "reemplaza"@es, "substitui"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path rdfs:seeAlso ;
             sh:name "see also"@en, "voir aussi"@fr, "véase también"@es, "veja também"@pt ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
+        ] ;
+    .
+
+    :PropertyShape
+        a sh:NodeShape ;
+        sh:targetClass owl:AnnotationProperty, owl:DatatypeProperty, owl:ObjectProperty ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Property shape"@en, "Forme de propriété"@fr, "Forma de propiedad"@es, "Forma de propriedade"@pt ;
+        rdfs:comment "The constraints on the definition of a property."@en, "Les contraintes sur la définition d'une propriété."@fr, "Las restricciones sobre la definición de una propiedad."@es, "As restrições sobre a definição de uma propriedade."@pt ;
+        sh:property [
+            sh:path rdfs:subPropertyOf ;
+            sh:name "subproperty of"@en, "sous-propriété de"@fr, "subpropiedad de"@es, "subpropriedade de"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:range ;
+            sh:name "range"@en, "co-domaine"@fr, "rango"@es, "contradomínio"@pt ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:isDefinedBy ;
+            sh:name "defined by"@en, "défini par"@fr, "definido por"@es, "definido por"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path rdfs:label ;
+            sh:name "label"@en, "libellé"@fr, "etiqueta"@es, "rótulo"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path rdfs:comment ;
+            sh:name "comment"@en, "commentaire"@fr, "comentario"@es, "comentário"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
+        ], [
+            sh:path owl:deprecated ;
+            sh:name "deprecated"@en, "obsolète"@fr, "obsoleto"@es, "obsoleto"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ] ;
+    .
+
+    :PropertyShapeShape
+        a sh:NodeShape ;
+        sh:targetClass sh:PropertyShape ;
+        sh:targetObjectsOf sh:property ;
+        rdfs:isDefinedBy <https://shape.rdf.link/ontology/> ;
+        rdfs:label "Property shape shape"@en, "Forme de forme de propriété"@fr, "Forma de forma de propiedad"@es, "Forma de forma de propriedade"@pt ;
+        rdfs:comment "The constraints on the definition of a property shape."@en, "Les contraintes sur la définition d'une forme de propriété."@fr, "Las restricciones sobre la definición de una forma de propiedad."@es, "As restrições sobre a definição de uma forma de propriedade."@pt ;
+        sh:property [
+            sh:path sh:path ;
+            sh:name "path"@en, "chemin"@fr, "ruta"@es, "caminho"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+        ], [
+            sh:path sh:name ;
+            sh:name "name"@en, "nom"@fr, "nombre"@es, "nome"@pt ;
+            sh:minCount 4 ;
+            sh:maxCount 4 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "en" "fr" "es" "pt" ) ;
+            sh:uniqueLang true ;
         ] ;
     .
 }

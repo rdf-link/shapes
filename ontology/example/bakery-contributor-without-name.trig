@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph: fails OntologyShape, as its contributor has no name
+<https://example.rdf.link/ontology-examples/bakery-contributor-without-name/0.1.0> {
+    <https://example.rdf.link/ontology-examples/bakery-contributor-without-name/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/ontology/0.1.0> .
+
+    ## Ontology
+    <https://example.org/bakery/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://example.org/bakery/> ;
+        rdfs:seeAlso <https://example.org/bakery/docs/> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://example.org/bakery/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://example.org/bakery/0.1.0> ;
+        o:title "Bakeries"@en, "Boulangeries"@fr, "Panaderías"@es, "Padarias"@pt ;
+        o:creator [
+            o:creatorName "Alex Martin" ;
+        ] ;
+        o:contributor <https://example.org/bakery/contributor> ;
+        o:description "Defines the terms used to describe bakeries: their breads."@en, "Définit les termes utilisés pour décrire des boulangeries : leurs pains."@fr, "Define los términos utilizados para describir panaderías: sus panes."@es, "Define os termos usados para descrever padarias: seus pães."@pt ;
+        o:issued "2026-05-01"^^xsd:date ;
+        o:modified "2026-05-01"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "bakery" ;
+        o:preferredNamespaceUri "https://example.org/bakery/"^^xsd:anyURI ;
+    .
+}
