@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix file:            <https://ns.rdf.link/file/>
+prefix page:            <https://ns.rdf.link/page/>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://example.rdf.link/page-examples/recipes/0.1.0> {
+    <https://example.rdf.link/page-examples/recipes/0.1.0>
+        sh:shapesGraph <https://shape.rdf.link/page/0.1.0> .
+
+    ## Pages
+    <https://example.org/recipes>
+        a page:CollectionPage ;
+        page:title "Recipes"@en ;
+        page:url "/recipes"^^xsd:anyURI ;
+        page:collection <https://example.org/recipes#collection> ;
+        page:pageSize "20"^^xsd:positiveInteger ;
+    .
+
+    <https://example.org/baking>
+        a page:CollectionPage ;
+        page:title "Baking"@en ;
+        page:url "/baking"^^xsd:anyURI ;
+        page:collection <https://example.org/baking#series> ;
+    .
+
+    ## A feed can have several collections
+    <https://example.org/feed.xml>
+        a page:FeedPage ;
+        page:title "Feed"@en ;
+        page:url "/feed.xml"^^xsd:anyURI ;
+        file:format file:Xml ;
+        page:collection <https://example.org/recipes#collection>, <https://example.org/baking#series> ;
+    .
+
+    <https://example.org/robots.txt>
+        a page:RobotsPage ;
+        page:title "Robots"@en ;
+        page:url "/robots.txt"^^xsd:anyURI ;
+        file:format file:Text ;
+        page:allowedUserAgent "*" ;
+        page:disallowedUserAgent "GPTBot", "CCBot" ;
+    .
+
+    ## A link can do without a title
+    <https://example.com/friend>
+        a page:Link ;
+        page:url "https://example.com/friend"^^xsd:anyURI ;
+        page:icon <https://example.org/icon/friend.svg> ;
+    .
+
+
+    ## Collections
+    <https://example.org/recipes#collection>
+        a page:Collection ;
+        page:title "Recipes"@en ;
+        page:description "Every recipe."@en ;
+        page:memberType page:Article ;
+        page:member <https://example.org/bread>, <https://example.org/cake> ;
+    .
+
+    <https://example.org/baking#series>
+        a page:PageSeries ;
+        page:title "Baking"@en ;
+        page:page ( <https://example.org/bread> <https://example.org/cake> ) ;
+    .
+}

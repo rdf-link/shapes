@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# SPDX-FileCopyrightText: 2026 Matthieu Bosquet
+
+## Namespaces
+prefix :                <https://shape.rdf.link/site/>
+prefix file:            <https://ns.rdf.link/file/>
+prefix o:               <https://ns.rdf.link/ontology/>
+prefix owl:             <http://www.w3.org/2002/07/owl#>
+prefix page:            <https://ns.rdf.link/page/>
+prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix sh:              <http://www.w3.org/ns/shacl#>
+prefix site:            <https://ns.rdf.link/site/>
+prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
+
+
+## Graph
+<https://shape.rdf.link/site/0.1.0> {
+    ## Ontology
+    <https://shape.rdf.link/site/>
+        a owl:Ontology ;
+        rdfs:isDefinedBy <https://shape.rdf.link/site/> ;
+        rdfs:seeAlso <https://shapes.rdf.link/site/> ;
+        owl:imports <https://ns.rdf.link/site/0.1.0> ;
+        owl:versionInfo "0.1.0" ;
+        owl:versionIRI <https://shape.rdf.link/site/0.1.0> ;
+        owl:deprecated false ;
+        o:hasCurrentVersion <https://shape.rdf.link/site/0.1.0> ;
+        o:title "Shapes for describing websites in RDF Link"@en, "Formes pour décrire des sites web avec RDF Link"@fr, "Formas para describir sitios web con RDF Link"@es, "Formas para descrever sites com RDF Link"@pt ;
+        o:creator [
+            o:creatorName "Matthieu Bosquet" ;
+        ] ;
+        o:description "SHACL shapes that check websites and the defaults of their pages."@en, "Des formes SHACL qui vérifient les sites web et les valeurs par défaut de leurs pages."@fr, "Formas SHACL que comprueban los sitios web y los valores predeterminados de sus páginas."@es, "Formas SHACL que verificam os sites e os valores padrão de suas páginas."@pt ;
+        o:created "2026-12-27"^^xsd:date ;
+        o:issued "2026-12-27"^^xsd:date ;
+        o:modified "2026-12-27"^^xsd:date ;
+        o:license <https://creativecommons.org/licenses/by/4.0/> ;
+        o:copyrightNotice "© 2026 Matthieu Bosquet" ;
+        o:language
+            <http://publications.europa.eu/resource/authority/language/ENG>,
+            <http://publications.europa.eu/resource/authority/language/FRA>,
+            <http://publications.europa.eu/resource/authority/language/SPA>,
+            <http://publications.europa.eu/resource/authority/language/POR> ;
+        o:preferredNamespacePrefix "site-shapes" ;
+        o:preferredNamespaceUri "https://shape.rdf.link/site/"^^xsd:anyURI ;
+    .
+
+
+    ## Shapes
+    :DefaultsShape
+        a sh:NodeShape ;
+        sh:targetClass site:Defaults ;
+        sh:targetSubjectsOf site:pageType ;
+        rdfs:isDefinedBy <https://shape.rdf.link/site/> ;
+        rdfs:label "Defaults shape"@en, "Forme de valeurs par défaut"@fr, "Forma de valores predeterminados"@es, "Forma de valores padrão"@pt ;
+        rdfs:comment "The constraints on the defaults of a site's pages."@en, "Les contraintes sur les valeurs par défaut des pages d'un site."@fr, "Las restricciones sobre los valores predeterminados de las páginas de un sitio."@es, "As restrições sobre os valores padrão das páginas de um site."@pt ;
+        sh:property [
+            sh:path site:pageType ;
+            sh:name "page type"@en, "type de page"@fr, "tipo de página"@es, "tipo de página"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path page:title ;
+            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+            sh:uniqueLang true ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path page:description ;
+            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+            sh:uniqueLang true ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path page:author ;
+            sh:name "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:class page:Author ;
+        ], [
+            sh:path page:headingStyle ;
+            sh:name "heading style"@en, "style des titres"@fr, "estilo de los encabezados"@es, "estilo dos títulos"@pt ;
+            sh:maxCount 1 ;
+            sh:in ( page:Numbered ) ;
+        ], [
+            sh:path page:inFeed ;
+            sh:name "in feed"@en, "dans le flux"@fr, "en el canal"@es, "no feed"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path page:inSearch ;
+            sh:name "in search"@en, "dans la recherche"@fr, "en la búsqueda"@es, "na busca"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path page:inSitemap ;
+            sh:name "in sitemap"@en, "dans le plan du site"@fr, "en el mapa del sitio"@es, "no mapa do site"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path page:language ;
+            sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+            sh:pattern "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" ;
+        ], [
+            sh:path page:outlineMaxLevel ;
+            sh:name "outline maximum level"@en, "niveau maximal du plan"@fr, "nivel máximo del esquema"@es, "nível máximo do sumário"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:integer ;
+            sh:minInclusive 1 ;
+            sh:maxInclusive 6 ;
+        ], [
+            sh:path page:outlineMinLevel ;
+            sh:name "outline minimum level"@en, "niveau minimal du plan"@fr, "nivel mínimo del esquema"@es, "nível mínimo do sumário"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:integer ;
+            sh:minInclusive 1 ;
+            sh:maxInclusive 6 ;
+        ], [
+            sh:path page:published ;
+            sh:name "published"@en, "publiée"@fr, "publicada"@es, "publicada"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:boolean ;
+        ], [
+            sh:path page:status ;
+            sh:name "status"@en, "statut"@fr, "estado"@es, "status"@pt ;
+            sh:maxCount 1 ;
+            sh:in ( page:Archived page:Draft page:Stable ) ;
+        ], [
+            sh:path file:format ;
+            sh:name "format"@en, "format"@fr, "formato"@es, "formato"@pt ;
+            sh:in ( file:Html file:Markdown file:Text file:Turtle file:Xml ) ;
+        ] ;
+    .
+
+    :SiteShape
+        a sh:NodeShape ;
+        sh:targetClass site:Site ;
+        sh:targetSubjectsOf
+            site:asset,
+            site:author,
+            site:codeLicense,
+            site:copyrightNotice,
+            site:defaults,
+            site:description,
+            site:favicon,
+            site:feed,
+            site:footerNavigation,
+            site:headerNavigation,
+            site:image,
+            site:imageDescription,
+            site:link,
+            site:logo,
+            site:notFoundPage,
+            site:page,
+            site:repository,
+            site:robots,
+            site:searchFilter,
+            site:stylesheet,
+            site:themeColor,
+            site:title,
+            site:touchIcon,
+            site:url ;
+        rdfs:isDefinedBy <https://shape.rdf.link/site/> ;
+        rdfs:label "Site shape"@en, "Forme de site"@fr, "Forma de sitio"@es, "Forma de site"@pt ;
+        rdfs:comment "The constraints on the description of a site."@en, "Les contraintes sur la description d'un site."@fr, "Las restricciones sobre la descripción de un sitio."@es, "As restrições sobre a descrição de um site."@pt ;
+        sh:property [
+            sh:path site:title ;
+            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+            sh:minCount 1 ;
+            sh:uniqueLang true ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path site:url ;
+            sh:name "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:anyURI ;
+            sh:pattern "^https?://\\S*[^\\s/]$" ;
+        ], [
+            sh:path site:description ;
+            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
+            sh:uniqueLang true ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path site:asset ;
+            sh:name "asset"@en, "ressource"@fr, "recurso"@es, "recurso"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:author ;
+            sh:name "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
+            sh:nodeKind sh:IRI ;
+            sh:class page:Author ;
+        ], [
+            sh:path site:codeLicense ;
+            sh:name "code licence"@en, "licence du code"@fr, "licencia del código"@es, "licença do código"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:copyrightNotice ;
+            sh:name "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+        ], [
+            sh:path site:defaults ;
+            sh:name "defaults"@en, "valeurs par défaut"@fr, "valores predeterminados"@es, "valores padrão"@pt ;
+            sh:node :DefaultsShape ;
+        ], [
+            sh:path site:favicon ;
+            sh:name "favicon"@en, "favicon"@fr, "favicon"@es, "favicon"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:feed ;
+            sh:name "feed"@en, "flux"@fr, "canal"@es, "feed"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:footerNavigation ;
+            sh:name "footer navigation"@en, "navigation du pied de page"@fr, "navegación del pie de página"@es, "navegação do rodapé"@pt ;
+            sh:maxCount 1 ;
+        ], [
+            sh:path ( site:footerNavigation [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:name "footer navigation"@en, "navigation du pied de page"@fr, "navegación del pie de página"@es, "navegação do rodapé"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:headerNavigation ;
+            sh:name "header navigation"@en, "navigation de l'en-tête"@fr, "navegación del encabezado"@es, "navegação do cabeçalho"@pt ;
+            sh:maxCount 1 ;
+        ], [
+            sh:path ( site:headerNavigation [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:name "header navigation"@en, "navigation de l'en-tête"@fr, "navegación del encabezado"@es, "navegação do cabeçalho"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:image ;
+            sh:name "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:imageDescription ;
+            sh:name "image description"@en, "description de l'image"@fr, "descripción de la imagen"@es, "descrição da imagem"@pt ;
+            sh:uniqueLang true ;
+            sh:datatype rdf:langString ;
+        ], [
+            sh:path site:link ;
+            sh:name "link"@en, "lien"@fr, "enlace"@es, "link"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:logo ;
+            sh:name "logo"@en, "logo"@fr, "logotipo"@es, "logotipo"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:notFoundPage ;
+            sh:name "not found page"@en, "page introuvable"@fr, "página no encontrada"@es, "página não encontrada"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:page ;
+            sh:name "page"@en, "page"@fr, "página"@es, "página"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:repository ;
+            sh:name "repository"@en, "dépôt"@fr, "repositorio"@es, "repositório"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:pattern "^https?://\\S+$" ;
+        ], [
+            sh:path site:robots ;
+            sh:name "robots"@en, "robots"@fr, "robots"@es, "robots"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:searchFilter ;
+            sh:name "search filter"@en, "filtres de recherche"@fr, "filtros de búsqueda"@es, "filtros de pesquisa"@pt ;
+            sh:maxCount 1 ;
+        ], [
+            sh:path ( site:searchFilter [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:name "search filter"@en, "filtres de recherche"@fr, "filtros de búsqueda"@es, "filtros de pesquisa"@pt ;
+            sh:in ( rdf:type page:author page:dateIssued page:dateModified page:priorVersion page:series page:status page:tag page:version ) ;
+        ], [
+            sh:path site:stylesheet ;
+            sh:name "stylesheet"@en, "feuille de style"@fr, "hoja de estilo"@es, "folha de estilo"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:themeColor ;
+            sh:name "theme colour"@en, "couleur du thème"@fr, "color del tema"@es, "cor do tema"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+        ], [
+            sh:path site:touchIcon ;
+            sh:name "touch icon"@en, "icône tactile"@fr, "icono táctil"@es, "ícone tátil"@pt ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+        ] ;
+    .
+}

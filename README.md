@@ -16,7 +16,10 @@ Only ontologies that define classes and properties have shapes.
 
 | Folder | Shapes graph | Validates | Shapes | Examples | Tests |
 |---|---|---|---|---|---|
+| [`file/`](file/README.md) | `https://shape.rdf.link/file/0.1.0` | [`https://ns.rdf.link/file/`](https://ontology.rdf.link/file/file.trig) | [`shapes.trig`](file/shapes.trig) | [`example/`](file/example/) | [`test-manifest.trig`](file/test-manifest.trig) |
 | [`ontology/`](ontology/README.md) | `https://shape.rdf.link/ontology/0.1.0` | [`https://ns.rdf.link/ontology/`](https://ontology.rdf.link/ontology/) | [`shapes.trig`](ontology/shapes.trig) | [`example/`](ontology/example/) | [`test-manifest.trig`](ontology/test-manifest.trig) |
+| [`page/`](page/README.md) | `https://shape.rdf.link/page/0.1.0` | [`https://ns.rdf.link/page/`](https://ontology.rdf.link/page/page.trig) | [`shapes.trig`](page/shapes.trig) | [`example/`](page/example/) | [`test-manifest.trig`](page/test-manifest.trig) |
+| [`site/`](site/README.md) | `https://shape.rdf.link/site/0.1.0` | [`https://ns.rdf.link/site/`](https://ontology.rdf.link/site/site.trig) | [`shapes.trig`](site/shapes.trig) | [`example/`](site/example/) | [`test-manifest.trig`](site/test-manifest.trig) |
 | [`validation/`](validation/README.md) | `https://shape.rdf.link/validation/0.1.0` | [`https://ns.rdf.link/validation/`](https://ontology.rdf.link/validation/validation.trig) | [`shapes.trig`](validation/shapes.trig) | [`example/`](validation/example/) | [`test-manifest.trig`](validation/test-manifest.trig) |
 
 
@@ -38,6 +41,8 @@ Each node shape:
 - targets its class, and the subjects of every property whose domain is that class, since the data may not state the class;
 - has an `rdfs:label` and `rdfs:comment` in English, French, Spanish and Portuguese;
 - has one property shape per property, each with an `sh:name` in the same four languages.
+
+A class with no property of its own has no shape of its own: the shape of its superclass targets it too, as `PageShape` does `page:Article`. A subclass is always targeted by name, since the data may not come with the ontology that says it is one.
 
 A standard class can have a shape too, named the same way: `ClassShape` checks every `owl:Class`. Never target `rdfs:Class` or `rdf:Property`, since RDFS inference gives those types to every standard term the ontology specialises.
 
