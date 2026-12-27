@@ -1,5 +1,9 @@
 # RDF Link Shapes
 
+[![npm version](https://img.shields.io/npm/v/@rdf-link/shapes)](https://www.npmjs.com/package/@rdf-link/shapes)
+[![CI](https://github.com/rdf-link/shapes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rdf-link/shapes/actions/workflows/ci.yml?query=branch%3Amain)
+[![CC BY 4.0 license](https://img.shields.io/npm/l/@rdf-link/shapes)](https://github.com/rdf-link/shapes/blob/main/LICENSE)
+
 [SHACL](https://www.w3.org/TR/shacl/) shapes, examples and tests for the [RDF Link ontologies](https://ontology.rdf.link/). The shapes for an ontology `https://ns.rdf.link/<name>/` form an ontology of their own, `https://shape.rdf.link/<name>/`, documented at `https://shapes.rdf.link/<name>/`.
 
 | | Base URL | Repository | Documentation |
