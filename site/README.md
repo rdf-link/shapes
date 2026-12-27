@@ -10,13 +10,15 @@ Validate a site with its authors, as `author` must be the IRI of a `page:Author`
 
 ## Shapes
 
-### `DefaultsShape`
+### `PageDefaultsShape`
 
-Targets `site:Defaults`, and the subject of any property whose domain is `site:Defaults`.
+Targets `site:PageDefaults`, and the subject and object of `site:override`.
 
 | Property | Constraint |
 |---|---|
-| `pageType` | at most one IRI |
+| `override` | any number, each with at least one `sh:targetClass` or `sh:targetNode`, and no `override` of its own |
+| `sh:targetClass` | any number, each an IRI |
+| `sh:targetNode` | any number, each an IRI |
 | `title` | language-tagged strings, at most one per language tag |
 | `description` | language-tagged strings, at most one per language tag |
 | `author` | any number, each an IRI of a `page:Author` |
@@ -29,6 +31,7 @@ Targets `site:Defaults`, and the subject of any property whose domain is `site:D
 | `outlineMinLevel` | at most one `xsd:integer` from 1 to 6 |
 | `published` | at most one `xsd:boolean` |
 | `status` | at most one of `page:Archived`, `page:Draft`, `page:Stable` |
+| `template` | at most one `xsd:string` |
 | `file:format` | any number, one of `file:Html`, `file:Markdown`, `file:Text`, `file:Turtle`, `file:Xml` |
 
 
@@ -45,7 +48,6 @@ Targets `site:Site`, and the subject of any property whose domain is `site:Site`
 | `author` | any number, each an IRI of a `page:Author` |
 | `codeLicense` | at most one IRI |
 | `copyrightNotice` | at most one `xsd:string` |
-| `defaults` | any number, each an IRI or blank node conforming to `DefaultsShape` |
 | `favicon` | at most one IRI |
 | `feed` | at most one IRI |
 | `footerNavigation` | at most one list, whose members are each an IRI |
@@ -56,6 +58,7 @@ Targets `site:Site`, and the subject of any property whose domain is `site:Site`
 | `logo` | at most one IRI |
 | `notFoundPage` | at most one IRI |
 | `page` | any number, each an IRI |
+| `pageDefaults` | at most one IRI or blank node, conforming to `PageDefaultsShape` |
 | `repository` | at most one full web address, starting with `http://` or `https://` |
 | `robots` | at most one IRI |
 | `searchFilter` | at most one list, whose members are each one of `rdf:type`, `page:author`, `page:dateIssued`, `page:dateModified`, `page:priorVersion`, `page:series`, `page:status`, `page:tag`, `page:version` |

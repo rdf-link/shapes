@@ -8,9 +8,9 @@ prefix site:            <https://ns.rdf.link/site/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
-## Graph: fails DefaultsShape, and so SiteShape, as its defaults have two types of page
-<https://example.rdf.link/site-examples/bakery-defaults-for-two-types/0.1.0> {
-    <https://example.rdf.link/site-examples/bakery-defaults-for-two-types/0.1.0>
+## Graph: fails PageDefaultsShape, and so SiteShape, as an override does not say what it is for
+<https://example.rdf.link/site-examples/bakery-override-without-target/0.1.0> {
+    <https://example.rdf.link/site-examples/bakery-override-without-target/0.1.0>
         sh:shapesGraph <https://shape.rdf.link/site/0.1.0> .
 
     ## Sites
@@ -18,14 +18,18 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         a site:Site ;
         site:title "Bakery"@en ;
         site:url "https://example.org"^^xsd:anyURI ;
-        site:defaults <https://example.org/#defaults> ;
+        site:pageDefaults <https://example.org/#page-defaults> ;
     .
 
 
-    ## Defaults
-    <https://example.org/#defaults>
-        a site:Defaults ;
-        site:pageType page:Article, page:Documentation ;
+    ## Page defaults
+    <https://example.org/#page-defaults>
+        a site:PageDefaults ;
+        site:override <https://example.org/#override> ;
+    .
+
+    <https://example.org/#override>
+        a site:PageDefaults ;
         page:inFeed true ;
     .
 }

@@ -29,6 +29,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ] ;
         page:about <http://www.wikidata.org/entity/Q7802> ;
         page:tag "baking"@en, "flour"@en, "farine"@fr ;
+        page:template "recipe" ;
         page:language "en" ;
         page:image <https://example.org/img/bread.jpg> ;
         page:imageDescription "A loaf of bread."@en ;

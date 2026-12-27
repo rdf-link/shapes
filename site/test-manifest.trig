@@ -139,24 +139,25 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                 ] ;
             ]
             [
-                rdfs:label "The bakery with defaults for two types example fails, as defaults have at most one" ;
+                rdfs:label "The bakery with an override without a target example fails, as it does not say what it is for" ;
                 rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
                 :validation [
-                    :dataGraph <https://example.rdf.link/site-examples/bakery-defaults-for-two-types/0.1.0> ;
+                    :dataGraph <https://example.rdf.link/site-examples/bakery-override-without-target/0.1.0> ;
                     :shapesGraph <https://shape.rdf.link/site/0.1.0> ;
                 ] ;
                 :result [
                     sh:conforms false ;
                     sh:result [
-                        sh:focusNode <https://example.org/#defaults> ;
-                        sh:resultPath site:pageType ;
+                        sh:focusNode <https://example.org/#page-defaults> ;
+                        sh:resultPath site:override ;
+                        sh:value <https://example.org/#override> ;
                         sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
                     ] ;
                     sh:result [
                         sh:focusNode <https://example.org/#website> ;
-                        sh:resultPath site:defaults ;
-                        sh:value <https://example.org/#defaults> ;
+                        sh:resultPath site:pageDefaults ;
+                        sh:value <https://example.org/#page-defaults> ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeConstraintComponent ;
                     ] ;

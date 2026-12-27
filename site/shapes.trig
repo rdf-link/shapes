@@ -47,17 +47,38 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
 
     ## Shapes
-    :DefaultsShape
+    :PageDefaultsShape
         a sh:NodeShape ;
-        sh:targetClass site:Defaults ;
-        sh:targetSubjectsOf site:pageType ;
+        sh:targetClass site:PageDefaults ;
+        sh:targetSubjectsOf site:override ;
+        sh:targetObjectsOf site:override ;
         rdfs:isDefinedBy <https://shape.rdf.link/site/> ;
-        rdfs:label "Defaults shape"@en, "Forme de valeurs par défaut"@fr, "Forma de valores predeterminados"@es, "Forma de valores padrão"@pt ;
+        rdfs:label "Page defaults shape"@en, "Forme de valeurs par défaut des pages"@fr, "Forma de valores predeterminados de las páginas"@es, "Forma de valores padrão das páginas"@pt ;
         rdfs:comment "The constraints on the defaults of a site's pages."@en, "Les contraintes sur les valeurs par défaut des pages d'un site."@fr, "Las restricciones sobre los valores predeterminados de las páginas de un sitio."@es, "As restrições sobre os valores padrão das páginas de um site."@pt ;
         sh:property [
-            sh:path site:pageType ;
-            sh:name "page type"@en, "type de page"@fr, "tipo de página"@es, "tipo de página"@pt ;
-            sh:maxCount 1 ;
+            sh:path site:override ;
+            sh:name "override"@en, "exception"@fr, "excepción"@es, "exceção"@pt ;
+            sh:or (
+                [
+                    sh:path sh:targetClass ;
+                    sh:minCount 1 ;
+                ]
+                [
+                    sh:path sh:targetNode ;
+                    sh:minCount 1 ;
+                ]
+            ) ;
+        ], [
+            sh:path ( site:override site:override ) ;
+            sh:name "override of an override"@en, "exception à une exception"@fr, "excepción de una excepción"@es, "exceção de uma exceção"@pt ;
+            sh:maxCount 0 ;
+        ], [
+            sh:path sh:targetClass ;
+            sh:name "target class"@en, "classe ciblée"@fr, "clase objetivo"@es, "classe alvo"@pt ;
+            sh:nodeKind sh:IRI ;
+        ], [
+            sh:path sh:targetNode ;
+            sh:name "target node"@en, "nœud ciblé"@fr, "nodo objetivo"@es, "nó alvo"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path page:title ;
@@ -125,6 +146,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:in ( page:Archived page:Draft page:Stable ) ;
         ], [
+            sh:path page:template ;
+            sh:name "template"@en, "modèle"@fr, "plantilla"@es, "modelo"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+        ], [
             sh:path file:format ;
             sh:name "format"@en, "format"@fr, "formato"@es, "formato"@pt ;
             sh:in ( file:Html file:Markdown file:Text file:Turtle file:Xml ) ;
@@ -139,7 +165,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             site:author,
             site:codeLicense,
             site:copyrightNotice,
-            site:defaults,
             site:description,
             site:favicon,
             site:feed,
@@ -151,6 +176,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             site:logo,
             site:notFoundPage,
             site:page,
+            site:pageDefaults,
             site:repository,
             site:robots,
             site:searchFilter,
@@ -199,10 +225,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "copyright notice"@en, "mention de droit d'auteur"@fr, "aviso de derechos de autor"@es, "aviso de direitos autorais"@pt ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
-        ], [
-            sh:path site:defaults ;
-            sh:name "defaults"@en, "valeurs par défaut"@fr, "valores predeterminados"@es, "valores padrão"@pt ;
-            sh:node :DefaultsShape ;
         ], [
             sh:path site:favicon ;
             sh:name "favicon"@en, "favicon"@fr, "favicon"@es, "favicon"@pt ;
@@ -257,6 +279,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:path site:page ;
             sh:name "page"@en, "page"@fr, "página"@es, "página"@pt ;
             sh:nodeKind sh:IRI ;
+        ], [
+            sh:path site:pageDefaults ;
+            sh:name "page defaults"@en, "valeurs par défaut des pages"@fr, "valores predeterminados de las páginas"@es, "valores padrão das páginas"@pt ;
+            sh:maxCount 1 ;
+            sh:node :PageDefaultsShape ;
         ], [
             sh:path site:repository ;
             sh:name "repository"@en, "dépôt"@fr, "repositorio"@es, "repositório"@pt ;

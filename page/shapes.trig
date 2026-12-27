@@ -407,6 +407,11 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "tag"@en, "mot-clé"@fr, "etiqueta"@es, "etiqueta"@pt ;
             sh:datatype rdf:langString ;
         ], [
+            sh:path page:template ;
+            sh:name "template"@en, "modèle"@fr, "plantilla"@es, "modelo"@pt ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string ;
+        ], [
             sh:path page:translation ;
             sh:name "translation"@en, "traduction"@fr, "traducción"@es, "tradução"@pt ;
             sh:nodeKind sh:IRI ;

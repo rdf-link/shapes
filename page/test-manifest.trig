@@ -125,6 +125,23 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                 ] ;
             ]
             [
+                rdfs:label "The bread with two templates example fails, as a page has at most one" ;
+                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/page-examples/bread-two-templates/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/bread> ;
+                        sh:resultPath page:template ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
                 rdfs:label "The bread with a text date example fails, as the date is not an xsd:date or xsd:dateTime" ;
                 rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
                 :validation [
