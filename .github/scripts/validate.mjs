@@ -11,7 +11,7 @@
 // node .github/scripts/validate.mjs ../ontology
 
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { DataFactory, Parser, Store } from "n3";
@@ -19,7 +19,7 @@ import { OntologyDataset } from "@rdf-link/object/ontology";
 
 // The formats that shacl-test reads
 const extensions = [".ttl", ".trig", ".nt", ".nq"];
-const isSnapshot = file => file.split("/").includes(".version");
+const isSnapshot = file => file.split(sep).includes(".version");
 
 // Released versions come last, as they are only for the graphs that no current file has
 const found = [".", ...process.argv.slice(2)]
