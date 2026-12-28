@@ -35,6 +35,7 @@ Targets `site:Site`, and the subject of any property whose domain is `site:Site`
 | `namespaceUri` | at most one `xsd:anyURI`, ending in `/` or `#`, such as `https://notes.rdf.link/` |
 | `reference` | any number, each an IRI |
 | `robots` | at most one IRI |
+| `script` | any number, each an IRI |
 | `searchFilter` | at most one list, whose members are each one of `rdf:type`, `page:author`, `resource:dateIssued`, `resource:dateModified`, `resource:priorVersion`, `page:series`, `page:status`, `resource:tag`, `resource:versionNumber` |
 | `stylesheet` | any number, each an IRI |
 | `themeColor` | at most one `xsd:string` |

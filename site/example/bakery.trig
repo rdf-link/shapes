@@ -34,6 +34,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         site:favicon <https://example.org/icon/favicon.svg> ;
         site:touchIcon <https://example.org/img/touch.png> ;
         site:themeColor "#0f4b69" ;
+        site:script <https://example.org/js/menu.js> ;
         site:stylesheet <https://example.org/css/styles.css> ;
         site:headerNavigation ( <https://example.org/recipes> <https://example.org/about> ) ;
         site:footerNavigation ( <https://example.org/feed.xml> ) ;
