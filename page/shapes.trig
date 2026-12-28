@@ -292,6 +292,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path page:contribution ;
             sh:name "contribution"@en, "contribution"@fr, "contribución"@es, "contribuição"@pt ;
+            sh:message "A contribution must have a single author, and a description."@en, "Une contribution doit avoir un seul auteur, et une description."@fr, "Una contribución debe tener un solo autor, y una descripción."@es, "Uma contribuição deve ter um único autor, e uma descrição."@pt ;
             sh:node :PageContributionShape ;
         ], [
             sh:path page:image ;
