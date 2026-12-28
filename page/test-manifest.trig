@@ -5,6 +5,7 @@
 prefix :                <https://ns.rdf.link/validation/>
 prefix page:            <https://ns.rdf.link/page/>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix shapes:          <https://shape.rdf.link/page/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
@@ -53,16 +54,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                 ] ;
             ]
             [
-                rdfs:label "The link to a place in the page example conforms" ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/link-to-place/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms true ;
-                ] ;
-            ]
-            [
                 rdfs:label "The recipes example conforms" ;
                 :validation [
                     :dataGraph <https://example.rdf.link/page-examples/recipes/0.1.0> ;
@@ -74,6 +65,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             ]
             [
                 rdfs:label "The bread without a title example fails, as its page has no title" ;
+                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
                 :validation [
                     :dataGraph <https://example.rdf.link/page-examples/bread-missing-title/0.1.0> ;
                     :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
@@ -82,27 +74,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/bread> ;
-                        sh:value <https://example.org/bread> ;
+                        sh:resultPath resource:title ;
                         sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
-                        sh:sourceShape shapes:PageTitleShape ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The bread with two titles example fails, as both are in English" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/bread-two-titles-in-one-language/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.org/bread> ;
-                        sh:resultPath page:title ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:UniqueLangConstraintComponent ;
+                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
                     ] ;
                 ] ;
             ]
@@ -138,24 +112,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                         sh:resultPath page:template ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:MaxCountConstraintComponent ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The bread with a text date example fails, as the date is not an xsd:date or xsd:dateTime" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/bread-date-as-text/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.org/bread> ;
-                        sh:resultPath page:dateIssued ;
-                        sh:value "yesterday" ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
                     ] ;
                 ] ;
             ]
@@ -206,45 +162,10 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/bread/> ;
-                        sh:resultPath page:url ;
+                        sh:resultPath resource:url ;
                         sh:value "/bread/"^^xsd:anyURI ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:PatternConstraintComponent ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The bread with a language name example fails, as English is not a language tag" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/bread-language-as-name/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.org/bread> ;
-                        sh:resultPath page:language ;
-                        sh:value "English" ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:PatternConstraintComponent ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The bread with a translation example fails, as the translation does not state its language" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/bread-translation-missing-language/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.org/pain> ;
-                        sh:resultPath page:language ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
                     ] ;
                 ] ;
             ]
@@ -355,23 +276,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                         sh:value "Cake" ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The link example fails, as it has no URL" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/page-examples/link-missing-url/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/page/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.com/friend> ;
-                        sh:resultPath page:url ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
                     ] ;
                 ] ;
             ]

@@ -4,6 +4,7 @@
 ## Namespaces
 prefix file:            <https://ns.rdf.link/file/>
 prefix page:            <https://ns.rdf.link/page/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -16,55 +17,60 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Pages
     <https://example.org/bread>
         a page:Article ;
-        page:title "Bread"@en, "Pain"@fr ;
-        page:description "How to bake bread."@en ;
-        page:url "/bread"^^xsd:anyURI ;
+        resource:title "Bread"@en, "Pain"@fr ;
+        resource:description "How to bake bread."@en ;
+        resource:url "/bread"^^xsd:anyURI ;
         file:format file:Html, file:Markdown, file:Turtle ;
         page:content <https://example.org/bread.md> ;
         page:author <https://example.org/authors#alex>, <https://example.org/authors#sam> ;
         page:contribution [
             a page:PageContribution ;
             page:author <https://example.org/authors#sam> ;
-            page:description "Reviewed the recipe."@en ;
+            resource:description "Reviewed the recipe."@en ;
         ] ;
         page:about <http://www.wikidata.org/entity/Q7802> ;
-        page:tag "baking"@en, "flour"@en, "farine"@fr ;
+        resource:tag "baking"@en, "flour"@en, "farine"@fr ;
         page:template "recipe" ;
-        page:language "en" ;
+        resource:language "en" ;
         page:image <https://example.org/img/bread.jpg> ;
         page:imageDescription "A loaf of bread."@en ;
-        page:icon <https://example.org/icon/bread.svg> ;
-        page:dateCreated "2026-01-01"^^xsd:date ;
-        page:dateIssued "2026-01-02T10:30:00Z"^^xsd:dateTime ;
-        page:dateModified "2026-01-03"^^xsd:date ;
-        page:dateReferenced "2026-01-04"^^xsd:date ;
-        page:version "1.1" ;
+        resource:icon <https://example.org/icon/bread.svg> ;
+        resource:dateCreated "2026-01-01"^^xsd:date ;
+        resource:dateIssued "2026-01-02T10:30:00Z"^^xsd:dateTime ;
+        resource:dateModified "2026-01-03"^^xsd:date ;
+        resource:identifier "bread" ;
+        resource:versionNumber "1.1" ;
+        resource:version <https://example.org/bread/1.1>, <https://example.org/bread/1.0> ;
+        resource:versionHistory ( <https://example.org/bread/1.1> <https://example.org/bread/1.0> ) ;
         page:status page:Stable ;
-        page:priorVersion <https://example.org/bread-1.0> ;
-        page:isReplacedBy <https://example.org/sourdough> ;
-        page:translation <https://example.org/pain> ;
-        page:parent ( <https://example.org/> <https://example.org/recipes> ) ;
+        resource:isReplacedBy <https://example.org/sourdough> ;
+        resource:translation <https://example.org/pain> ;
+        page:breadcrumb ( <https://example.org/> <https://example.org/recipes> ) ;
         page:series <https://example.org/series#baking> ;
-        page:related <https://example.org/cake> ;
+        page:related <https://example.org/cake>, <urn:link:example:rising> ;
         page:citation <https://example.com/book> ;
         page:headingStyle page:Numbered ;
         page:outlineMinLevel 2 ;
         page:outlineMaxLevel 4 ;
         page:script <https://example.org/js/timer.js> ;
-        page:published true ;
+        resource:published true ;
         page:bookmarked false ;
         page:inFeed true ;
         page:inSearch true ;
         page:inSitemap true ;
     .
 
-    ## An earlier version has no title of its own here
-    <https://example.org/bread-1.0>
-        page:version "1.0" ;
+    <https://example.org/pain>
+        resource:language "fr" ;
     .
 
-    <https://example.org/pain>
-        page:language "fr" ;
+
+    ## Versions
+    <https://example.org/bread/1.1>
+        a resource:Versionable ;
+        resource:versionOf <https://example.org/bread> ;
+        resource:versionNumber "1.1" ;
+        resource:priorVersion <https://example.org/bread/1.0> ;
     .
 
 
@@ -87,8 +93,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Series
     <https://example.org/series#baking>
         a page:PageSeries ;
-        page:title "Baking"@en ;
-        page:description "Learn to bake."@en ;
+        resource:title "Baking"@en ;
+        resource:description "Learn to bake."@en ;
         page:page ( <https://example.org/bread> <https://example.org/cake> ) ;
     .
 }

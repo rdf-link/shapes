@@ -1,12 +1,13 @@
 {
   "name": "@rdf-link/shapes",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "SHACL shapes for the RDF Link ontologies",
   "type": "module",
   "exports": {
     "./file": "./file/shapes.trig",
     "./ontology": "./ontology/shapes.trig",
     "./page": "./page/shapes.trig",
+    "./resource": "./resource/shapes.trig",
     "./site": "./site/shapes.trig",
     "./validation": "./validation/shapes.trig"
   },
@@ -40,7 +41,7 @@
   ],
   "license": "CC-BY-4.0",
   "devDependencies": {
-    "@rdf-link/object": "^0.2",
+    "@rdf-link/object": "^0.8",
     "@rdf-link/shacl-test": "^0.1",
     "n3": "^2",
     "shacl-engine": "^1"

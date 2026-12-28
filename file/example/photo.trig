@@ -3,6 +3,7 @@
 
 ## Namespaces
 prefix file:            <https://ns.rdf.link/file/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -15,7 +16,7 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Files
     <https://example.org/img/bread.jpg>
         a file:File ;
-        file:url "/img/bread.jpg"^^xsd:anyURI ;
+        resource:url "/img/bread.jpg"^^xsd:anyURI ;
         file:format file:Jpeg ;
     .
 

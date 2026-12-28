@@ -5,6 +5,7 @@
 prefix file:            <https://ns.rdf.link/file/>
 prefix page:            <https://ns.rdf.link/page/>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix site:            <https://ns.rdf.link/site/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
@@ -18,13 +19,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Sites
     <https://example.org/#website>
         a site:Site ;
-        site:title "Bakery"@en, "Boulangerie"@fr ;
-        site:description "All about bread."@en ;
+        resource:title "Bakery"@en, "Boulangerie"@fr ;
+        resource:description "All about bread."@en ;
         site:url "https://example.org"^^xsd:anyURI ;
+        site:namespacePrefix "bakery" ;
+        site:namespaceUri "https://example.org/"^^xsd:anyURI ;
         site:author <https://example.org/authors#alex> ;
         site:copyrightNotice "© 2026 Alex Martin" ;
         site:codeLicense <https://spdx.org/licenses/MIT> ;
-        site:repository <https://example.com/repository> ;
+        resource:gitSourceControlUri "https://example.com/repository"^^xsd:anyURI ;
         site:image <https://example.org/img/bakery.jpg> ;
         site:imageDescription "A bakery."@en ;
         site:logo <https://example.org/icon/logo.svg> ;
@@ -34,38 +37,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         site:stylesheet <https://example.org/css/styles.css> ;
         site:headerNavigation ( <https://example.org/recipes> <https://example.org/about> ) ;
         site:footerNavigation ( <https://example.org/feed.xml> ) ;
-        site:searchFilter ( rdf:type page:author page:tag ) ;
-        site:pageDefaults [
-            a site:PageDefaults ;
-            file:format file:Html, file:Turtle ;
-            page:title "Untitled"@en ;
-            page:description "A page about bread."@en ;
-            page:author <https://example.org/authors#alex> ;
-            page:language "en" ;
-            page:status page:Draft ;
-            page:published true ;
-            page:inFeed false ;
-            page:inSearch true ;
-            page:inSitemap true ;
-            site:override [
-                a site:PageDefaults ;
-                sh:targetClass page:Article, page:Documentation ;
-                page:headingStyle page:Numbered ;
-                page:outlineMinLevel 2 ;
-                page:outlineMaxLevel 4 ;
-                page:inFeed true ;
-            ], [
-                a site:PageDefaults ;
-                sh:targetNode <https://example.org/about> ;
-                page:status page:Stable ;
-            ] ;
-        ] ;
+        site:searchFilter ( rdf:type page:author resource:tag ) ;
         site:page <https://example.org/recipes>, <https://example.org/about> ;
         site:feed <https://example.org/feed.xml> ;
         site:notFoundPage <https://example.org/404> ;
         site:robots <https://example.org/robots.txt> ;
         site:asset <https://example.org/icon/logo.svg>, <https://example.org/img/bakery.jpg> ;
-        site:link <https://example.com/friend> ;
+        site:reference <urn:link:bakery:friend> ;
     .
 
 

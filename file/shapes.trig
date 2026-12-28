@@ -7,6 +7,7 @@ prefix file:            <https://ns.rdf.link/file/>
 prefix o:               <https://ns.rdf.link/ontology/>
 prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -47,16 +48,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     :FileShape
         a sh:NodeShape ;
         sh:targetClass file:File ;
-        sh:targetSubjectsOf file:url ;
         rdfs:isDefinedBy <https://shape.rdf.link/file/> ;
         rdfs:label "File shape"@en, "Forme de fichier"@fr, "Forma de archivo"@es, "Forma de arquivo"@pt ;
         rdfs:comment "The constraints on the description of a file."@en, "Les contraintes sur la description d'un fichier."@fr, "Las restricciones sobre la descripción de un archivo."@es, "As restrições sobre a descrição de um arquivo."@pt ;
         sh:property [
-            sh:path file:url ;
+            sh:path resource:url ;
             sh:name "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
             sh:minCount 1 ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:anyURI ;
         ], [
             sh:path file:format ;
             sh:name "format"@en, "format"@fr, "formato"@es, "formato"@pt ;

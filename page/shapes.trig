@@ -9,6 +9,7 @@ prefix owl:             <http://www.w3.org/2002/07/owl#>
 prefix page:            <https://ns.rdf.link/page/>
 prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -96,14 +97,15 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         rdfs:isDefinedBy <https://shape.rdf.link/page/> ;
         rdfs:label "Collection page shape"@en, "Forme de page de collection"@fr, "Forma de página de colección"@es, "Forma de página de coleção"@pt ;
         rdfs:comment "The constraints on a page that shows a collection, besides those on every page."@en, "Les contraintes sur une page qui affiche une collection, en plus de celles sur toute page."@fr, "Las restricciones sobre una página que muestra una colección, además de las de toda página."@es, "As restrições sobre uma página que mostra uma coleção, além das de toda página."@pt ;
-        sh:message "A page shows a single collection, unless it is a feed."@en, "Une page affiche une seule collection, sauf s'il s'agit d'un flux."@fr, "Una página muestra una sola colección, a menos que sea un canal."@es, "Uma página mostra uma única coleção, a menos que seja um feed."@pt ;
+        sh:message "A collection page must show a single collection, or series, unless it is a feed."@en, "Une page de collection doit afficher une seule collection, ou série, sauf s'il s'agit d'un flux."@fr, "Una página de colección debe mostrar una sola colección, o serie, a menos que sea un canal."@es, "Uma página de coleção deve mostrar uma única coleção, ou série, a menos que seja um feed."@pt ;
         sh:or (
             [ sh:class page:FeedPage ]
-            [ sh:path page:collection ; sh:maxCount 1 ]
+            [ sh:path page:collection ; sh:minCount 1 ; sh:maxCount 1 ]
         ) ;
         sh:property [
             sh:path page:collection ;
             sh:name "collection"@en, "collection"@fr, "colección"@es, "coleção"@pt ;
+            sh:message "A collection page must show a collection, or a series, that is described as one, with an address."@en, "Une page de collection doit afficher une collection, ou une série, décrite comme telle, avec une adresse."@fr, "Una página de colección debe mostrar una colección, o una serie, descrita como tal, con una dirección."@es, "Uma página de coleção deve mostrar uma coleção, ou uma série, descrita como tal, com um endereço."@pt ;
             sh:nodeKind sh:IRI ;
             sh:or ( [ sh:class page:Collection ] [ sh:class page:PageSeries ] ) ;
         ], [
@@ -133,16 +135,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             [ sh:path page:memberType ; sh:minCount 1 ]
         ) ;
         sh:property [
-            sh:path page:title ;
+            sh:path resource:title ;
             sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
             sh:minCount 1 ;
-            sh:uniqueLang true ;
-            sh:datatype rdf:langString ;
-        ], [
-            sh:path page:description ;
-            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
-            sh:uniqueLang true ;
-            sh:datatype rdf:langString ;
         ], [
             sh:path page:member ;
             sh:name "member"@en, "membre"@fr, "miembro"@es, "membro"@pt ;
@@ -152,21 +147,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "member type"@en, "type des membres"@fr, "tipo de los miembros"@es, "tipo dos membros"@pt ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
-        ] ;
-    .
-
-    :LinkShape
-        a sh:NodeShape ;
-        sh:targetClass page:Link ;
-        rdfs:isDefinedBy <https://shape.rdf.link/page/> ;
-        rdfs:label "Link shape"@en, "Forme de lien"@fr, "Forma de enlace"@es, "Forma de link"@pt ;
-        rdfs:comment "The constraints on a link, besides those on every page."@en, "Les contraintes sur un lien, en plus de celles sur toute page."@fr, "Las restricciones sobre un enlace, además de las de toda página."@es, "As restrições sobre um link, além das de toda página."@pt ;
-        sh:property [
-            sh:path page:url ;
-            sh:name "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
-            sh:minCount 1 ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:anyURI ;
         ] ;
     .
 
@@ -181,14 +161,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
+            sh:message "An author must be described as one, with an address."@en, "Un auteur doit être décrit comme tel, avec une adresse."@fr, "Un autor debe describirse como tal, con una dirección."@es, "Um autor deve ser descrito como tal, com um endereço."@pt ;
             sh:nodeKind sh:IRI ;
             sh:class page:Author ;
         ], [
-            sh:path page:description ;
+            sh:path resource:description ;
             sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
             sh:minCount 1 ;
-            sh:uniqueLang true ;
-            sh:datatype rdf:langString ;
         ] ;
     .
 
@@ -217,47 +196,35 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             page:CollectionPage,
             page:Documentation,
             page:FeedPage,
-            page:Link,
             page:Page,
             page:RobotsPage ;
         sh:targetSubjectsOf
             page:about,
             page:bookmarked,
+            page:breadcrumb,
             page:citation,
             page:content,
             page:contribution,
-            page:dateCreated,
-            page:dateIssued,
-            page:dateModified,
-            page:dateReferenced,
-            page:icon,
+            page:headingStyle,
             page:image,
             page:imageDescription,
-            page:isReplacedBy,
-            page:parent,
-            page:priorVersion,
+            page:inFeed,
+            page:inSearch,
+            page:inSitemap,
+            page:outlineMaxLevel,
+            page:outlineMinLevel,
             page:related,
             page:script,
             page:series,
-            page:tag,
-            page:translation,
-            page:version ;
+            page:status,
+            page:template ;
         rdfs:isDefinedBy <https://shape.rdf.link/page/> ;
         rdfs:label "Page shape"@en, "Forme de page"@fr, "Forma de página"@es, "Forma de página"@pt ;
         rdfs:comment "The constraints on the description of a page."@en, "Les contraintes sur la description d'une page."@fr, "Las restricciones sobre la descripción de una página."@es, "As restrições sobre a descrição de uma página."@pt ;
         sh:property [
-            sh:path page:title ;
-            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
-            sh:uniqueLang true ;
-            sh:datatype rdf:langString ;
-        ], [
-            sh:path page:description ;
-            sh:name "description"@en, "description"@fr, "descripción"@es, "descrição"@pt ;
-            sh:uniqueLang true ;
-            sh:datatype rdf:langString ;
-        ], [
             sh:path page:author ;
             sh:name "author"@en, "auteur"@fr, "autor"@es, "autor"@pt ;
+            sh:message "An author must be described as one, with an address."@en, "Un auteur doit être décrit comme tel, avec une adresse."@fr, "Un autor debe describirse como tal, con una dirección."@es, "Um autor deve ser descrito como tal, com um endereço."@pt ;
             sh:nodeKind sh:IRI ;
             sh:class page:Author ;
         ], [
@@ -281,12 +248,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:maxCount 1 ;
             sh:datatype xsd:boolean ;
         ], [
-            sh:path page:language ;
-            sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:string ;
-            sh:pattern "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" ;
-        ], [
             sh:path page:outlineMaxLevel ;
             sh:name "outline maximum level"@en, "niveau maximal du plan"@fr, "nivel máximo del esquema"@es, "nível máximo do sumário"@pt ;
             sh:maxCount 1 ;
@@ -300,11 +261,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:datatype xsd:integer ;
             sh:minInclusive 1 ;
             sh:maxInclusive 6 ;
-        ], [
-            sh:path page:published ;
-            sh:name "published"@en, "publiée"@fr, "publicada"@es, "publicada"@pt ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:boolean ;
         ], [
             sh:path page:status ;
             sh:name "status"@en, "statut"@fr, "estado"@es, "status"@pt ;
@@ -338,31 +294,6 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:name "contribution"@en, "contribution"@fr, "contribución"@es, "contribuição"@pt ;
             sh:node :PageContributionShape ;
         ], [
-            sh:path page:dateCreated ;
-            sh:name "date created"@en, "date de création"@fr, "fecha de creación"@es, "data de criação"@pt ;
-            sh:maxCount 1 ;
-            sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
-        ], [
-            sh:path page:dateIssued ;
-            sh:name "date issued"@en, "date de publication"@fr, "fecha de publicación"@es, "data de publicação"@pt ;
-            sh:maxCount 1 ;
-            sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
-        ], [
-            sh:path page:dateModified ;
-            sh:name "date modified"@en, "date de modification"@fr, "fecha de modificación"@es, "data de modificação"@pt ;
-            sh:maxCount 1 ;
-            sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
-        ], [
-            sh:path page:dateReferenced ;
-            sh:name "date referenced"@en, "date de référencement"@fr, "fecha de referencia"@es, "data de referência"@pt ;
-            sh:maxCount 1 ;
-            sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:dateTime ] ) ;
-        ], [
-            sh:path page:icon ;
-            sh:name "icon"@en, "icône"@fr, "icono"@es, "ícone"@pt ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-        ], [
             sh:path page:image ;
             sh:name "image"@en, "image"@fr, "imagen"@es, "imagem"@pt ;
             sh:maxCount 1 ;
@@ -373,21 +304,12 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             sh:uniqueLang true ;
             sh:datatype rdf:langString ;
         ], [
-            sh:path page:isReplacedBy ;
-            sh:name "is replaced by"@en, "est remplacée par"@fr, "es reemplazada por"@es, "é substituída por"@pt ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:IRI ;
-        ], [
-            sh:path page:parent ;
-            sh:name "parent"@en, "pages parentes"@fr, "páginas superiores"@es, "páginas superiores"@pt ;
+            sh:path page:breadcrumb ;
+            sh:name "breadcrumb"@en, "fil d'Ariane"@fr, "ruta de navegación"@es, "trilha de navegação"@pt ;
             sh:maxCount 1 ;
         ], [
-            sh:path ( page:parent [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
-            sh:name "parent"@en, "pages parentes"@fr, "páginas superiores"@es, "páginas superiores"@pt ;
-            sh:nodeKind sh:IRI ;
-        ], [
-            sh:path page:priorVersion ;
-            sh:name "prior version"@en, "version antérieure"@fr, "versión anterior"@es, "versão anterior"@pt ;
+            sh:path ( page:breadcrumb [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:name "breadcrumb"@en, "fil d'Ariane"@fr, "ruta de navegación"@es, "trilha de navegação"@pt ;
             sh:nodeKind sh:IRI ;
         ], [
             sh:path page:related ;
@@ -400,37 +322,18 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
         ], [
             sh:path page:series ;
             sh:name "series"@en, "série"@fr, "serie"@es, "série"@pt ;
+            sh:message "A series must be described as one, with an address."@en, "Une série doit être décrite comme telle, avec une adresse."@fr, "Una serie debe describirse como tal, con una dirección."@es, "Uma série deve ser descrita como tal, com um endereço."@pt ;
             sh:nodeKind sh:IRI ;
             sh:class page:PageSeries ;
-        ], [
-            sh:path page:tag ;
-            sh:name "tag"@en, "mot-clé"@fr, "etiqueta"@es, "etiqueta"@pt ;
-            sh:datatype rdf:langString ;
         ], [
             sh:path page:template ;
             sh:name "template"@en, "modèle"@fr, "plantilla"@es, "modelo"@pt ;
             sh:maxCount 1 ;
             sh:datatype xsd:string ;
         ], [
-            sh:path page:translation ;
-            sh:name "translation"@en, "traduction"@fr, "traducción"@es, "tradução"@pt ;
-            sh:nodeKind sh:IRI ;
-            sh:property [
-                sh:path page:language ;
-                sh:name "language"@en, "langue"@fr, "idioma"@es, "idioma"@pt ;
-                sh:minCount 1 ;
-            ] ;
-        ], [
-            sh:path page:url ;
+            sh:path resource:url ;
             sh:name "URL"@en, "URL"@fr, "URL"@es, "URL"@pt ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:anyURI ;
-            sh:pattern "^(/([^\\s?#]*[^\\s?#/])?|#[^\\s#]+|https?://\\S+)$" ;
-        ], [
-            sh:path page:version ;
-            sh:name "version"@en, "version"@fr, "versión"@es, "versão"@pt ;
-            sh:maxCount 1 ;
-            sh:datatype xsd:string ;
+            sh:pattern "^(/([^\\s?#]*[^\\s?#/])?|https?://\\S+)$" ;
         ] ;
     .
 
@@ -445,12 +348,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
             page:RobotsPage ;
         rdfs:isDefinedBy <https://shape.rdf.link/page/> ;
         rdfs:label "Page title shape"@en, "Forme de titre de page"@fr, "Forma de título de página"@es, "Forma de título de página"@pt ;
-        rdfs:comment "The constraint that a page has a title, except for a link, as the page it is to can have it."@en, "La contrainte qu'une page ait un titre, sauf un lien, car la page vers laquelle il mène peut l'avoir."@fr, "La restricción de que una página tenga un título, salvo un enlace, ya que la página a la que lleva puede tenerlo."@es, "A restrição de que uma página tenha um título, exceto um link, pois a página a que ele leva pode tê-lo."@pt ;
-        sh:message "A page must have a title."@en, "Une page doit avoir un titre."@fr, "Una página debe tener un título."@es, "Uma página deve ter um título."@pt ;
-        sh:or (
-            [ sh:class page:Link ]
-            [ sh:path page:title ; sh:minCount 1 ]
-        ) ;
+        rdfs:comment "The constraint that a page has a title, which only applies to things that state that they are pages."@en, "La contrainte qu'une page ait un titre, qui ne s'applique qu'à ce qui est décrit comme une page."@fr, "La restricción de que una página tenga un título, que solo se aplica a lo que se describe como página."@es, "A restrição de que uma página tenha um título, que só se aplica ao que é descrito como página."@pt ;
+        sh:property [
+            sh:path resource:title ;
+            sh:name "title"@en, "titre"@fr, "título"@es, "título"@pt ;
+            sh:minCount 1 ;
+            sh:message "A page must have a title."@en, "Une page doit avoir un titre."@fr, "Una página debe tener un título."@es, "Uma página deve ter um título."@pt ;
+        ] ;
     .
 
     :RobotsPageShape

@@ -8,6 +8,8 @@ SHACL shapes that check web pages, their authors and the collections they show.
 
 Validate the pages of a site together. An article refers to its authors and series, which other pages describe, so on its own it can fail.
 
+What pages, collections and references have in common with other resources, such as their titles, dates and versions, is checked by the [resource shapes](../resource/README.md).
+
 `page:Article`, `page:Documentation` and `page:FeedPage` have no property of their own, so they have no shape of their own either: those of pages and collection pages target them.
 
 ## Shapes
@@ -29,7 +31,7 @@ Targets `page:Author`, and the subject of any property whose domain is `page:Aut
 
 Targets `page:CollectionPage` and `page:FeedPage`, and the subject of any property whose domain is `page:CollectionPage`.
 
-It has at most one `collection`, unless it is a `page:FeedPage`.
+It has one `collection`, unless it is a `page:FeedPage`, which can have any number.
 
 | Property | Constraint |
 |---|---|
@@ -45,19 +47,9 @@ It has at least one `memberType`, unless it is a series.
 
 | Property | Constraint |
 |---|---|
-| `title` | at least one language-tagged string, at most one per language tag |
-| `description` | language-tagged strings, at most one per language tag |
+| `resource:title` | at least one |
 | `member` | any number, each an IRI or blank node |
 | `memberType` | at most one IRI |
-
-
-### `LinkShape`
-
-Targets `page:Link`.
-
-| Property | Constraint |
-|---|---|
-| `url` | exactly one `xsd:anyURI` |
 
 
 ### `PageContributionShape`
@@ -67,7 +59,7 @@ Targets `page:PageContribution`.
 | Property | Constraint |
 |---|---|
 | `author` | exactly one IRI of a `page:Author` |
-| `description` | at least one language-tagged string, at most one per language tag |
+| `resource:description` | at least one |
 
 
 ### `PageSeriesShape`
@@ -81,21 +73,17 @@ Targets `page:PageSeries`, and the subject of any property whose domain is `page
 
 ### `PageShape`
 
-Targets `page:Article`, `page:CollectionPage`, `page:Documentation`, `page:FeedPage`, `page:Link`, `page:Page` and `page:RobotsPage`, and the subject of any property whose domain is `page:Page`.
+Targets `page:Article`, `page:CollectionPage`, `page:Documentation`, `page:FeedPage`, `page:Page` and `page:RobotsPage`, and the subject of any property whose domain is `page:Page`.
 
 | Property | Constraint |
 |---|---|
-| `title` | language-tagged strings, at most one per language tag |
-| `description` | language-tagged strings, at most one per language tag |
 | `author` | any number, each an IRI of a `page:Author` |
 | `headingStyle` | at most one `page:Numbered` |
 | `inFeed` | at most one `xsd:boolean` |
 | `inSearch` | at most one `xsd:boolean` |
 | `inSitemap` | at most one `xsd:boolean` |
-| `language` | at most one language tag, such as `en` or `pt-BR` |
 | `outlineMaxLevel` | at most one `xsd:integer` from 1 to 6 |
 | `outlineMinLevel` | at most one `xsd:integer` from 1 to 6 |
-| `published` | at most one `xsd:boolean` |
 | `status` | at most one of `page:Archived`, `page:Draft`, `page:Stable` |
 | `file:format` | any number, one of `file:Html`, `file:Markdown`, `file:Text`, `file:Turtle`, `file:Xml` |
 | `about` | any number, each a full web address, starting with `http://` or `https://` |
@@ -103,31 +91,23 @@ Targets `page:Article`, `page:CollectionPage`, `page:Documentation`, `page:FeedP
 | `citation` | any number, each an IRI |
 | `content` | at most one IRI |
 | `contribution` | any number, each an IRI or blank node conforming to `PageContributionShape` |
-| `dateCreated` | at most one `xsd:date` or `xsd:dateTime` |
-| `dateIssued` | at most one `xsd:date` or `xsd:dateTime` |
-| `dateModified` | at most one `xsd:date` or `xsd:dateTime` |
-| `dateReferenced` | at most one `xsd:date` or `xsd:dateTime` |
-| `icon` | at most one IRI |
 | `image` | at most one IRI |
 | `imageDescription` | language-tagged strings, at most one per language tag |
-| `isReplacedBy` | at most one IRI |
-| `parent` | at most one list, whose members are each an IRI |
-| `priorVersion` | any number, each an IRI |
+| `breadcrumb` | at most one list, whose members are each an IRI |
 | `related` | any number, each an IRI |
 | `script` | any number, each an IRI |
 | `series` | any number, each an IRI of a `page:PageSeries` |
-| `tag` | any number, each an `rdf:langString` |
 | `template` | at most one `xsd:string` |
-| `translation` | any number, each an IRI of a page that states its `language` |
-| `url` | at most one `xsd:anyURI`, a path on the site, such as `/articles`, a place in the page that shows a link, such as `#body`, or a full address |
-| `version` | at most one `xsd:string` |
+| `resource:url` | a path on the site, such as `/articles`, or a full address |
 
 
 ### `PageTitleShape`
 
 Targets `page:Article`, `page:CollectionPage`, `page:Documentation`, `page:FeedPage`, `page:Page` and `page:RobotsPage`.
 
-It has at least one `title`, unless it is also a `page:Link`.
+| Property | Constraint |
+|---|---|
+| `resource:title` | at least one |
 
 
 ### `RobotsPageShape`

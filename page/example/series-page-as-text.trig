@@ -3,6 +3,7 @@
 
 ## Namespaces
 prefix page:            <https://ns.rdf.link/page/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 
 
@@ -14,7 +15,7 @@ prefix sh:              <http://www.w3.org/ns/shacl#>
     ## Series
     <https://example.org/series#baking>
         a page:PageSeries ;
-        page:title "Baking"@en ;
+        resource:title "Baking"@en ;
         page:page ( <https://example.org/bread> "Cake" ) ;
     .
 }

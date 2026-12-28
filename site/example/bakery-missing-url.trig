@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Matthieu Bosquet
 
 ## Namespaces
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix site:            <https://ns.rdf.link/site/>
 
@@ -14,6 +15,6 @@ prefix site:            <https://ns.rdf.link/site/>
     ## Sites
     <https://example.org/#website>
         a site:Site ;
-        site:title "Bakery"@en ;
+        resource:title "Bakery"@en ;
     .
 }

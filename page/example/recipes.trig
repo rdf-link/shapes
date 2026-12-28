@@ -4,6 +4,7 @@
 ## Namespaces
 prefix file:            <https://ns.rdf.link/file/>
 prefix page:            <https://ns.rdf.link/page/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -16,57 +17,68 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Pages
     <https://example.org/recipes>
         a page:CollectionPage ;
-        page:title "Recipes"@en ;
-        page:url "/recipes"^^xsd:anyURI ;
+        resource:title "Recipes"@en ;
+        resource:url "/recipes"^^xsd:anyURI ;
         page:collection <https://example.org/recipes#collection> ;
         page:pageSize "20"^^xsd:positiveInteger ;
     .
 
     <https://example.org/baking>
         a page:CollectionPage ;
-        page:title "Baking"@en ;
-        page:url "/baking"^^xsd:anyURI ;
+        resource:title "Baking"@en ;
+        resource:url "/baking"^^xsd:anyURI ;
         page:collection <https://example.org/baking#series> ;
     .
 
     ## A feed can have several collections
     <https://example.org/feed.xml>
         a page:FeedPage ;
-        page:title "Feed"@en ;
-        page:url "/feed.xml"^^xsd:anyURI ;
+        resource:title "Feed"@en ;
+        resource:url "/feed.xml"^^xsd:anyURI ;
         file:format file:Xml ;
         page:collection <https://example.org/recipes#collection>, <https://example.org/baking#series> ;
     .
 
     <https://example.org/robots.txt>
         a page:RobotsPage ;
-        page:title "Robots"@en ;
-        page:url "/robots.txt"^^xsd:anyURI ;
+        resource:title "Robots"@en ;
+        resource:url "/robots.txt"^^xsd:anyURI ;
         file:format file:Text ;
         page:allowedUserAgent "*" ;
         page:disallowedUserAgent "GPTBot", "CCBot" ;
     .
 
-    ## A link can do without a title
-    <https://example.com/friend>
-        a page:Link ;
-        page:url "https://example.com/friend"^^xsd:anyURI ;
-        page:icon <https://example.org/icon/friend.svg> ;
+
+    ## Links
+    ## One can do without a title, as the page that it is to can have it
+    <urn:link:example:friend>
+        a resource:ExternalReference ;
+        resource:target <https://example.com/friend> ;
+        resource:icon <https://example.org/icon/friend.svg> ;
+    .
+
+    ## Its date is when it was added, not that of the page
+    <urn:uuid:6f1f3b0e-8f2f-4d3e-9b1a-2f6d5c4b3a21>
+        a resource:ExternalReference ;
+        resource:title "How bread rises"@en ;
+        resource:target <https://example.com/rising> ;
+        resource:tag "baking"@en ;
+        resource:dateCreated "2026-01-04"^^xsd:date ;
     .
 
 
     ## Collections
     <https://example.org/recipes#collection>
         a page:Collection ;
-        page:title "Recipes"@en ;
-        page:description "Every recipe."@en ;
+        resource:title "Recipes"@en ;
+        resource:description "Every recipe."@en ;
         page:memberType page:Article ;
         page:member <https://example.org/bread>, <https://example.org/cake> ;
     .
 
     <https://example.org/baking#series>
         a page:PageSeries ;
-        page:title "Baking"@en ;
+        resource:title "Baking"@en ;
         page:page ( <https://example.org/bread> <https://example.org/cake> ) ;
     .
 }

@@ -3,6 +3,7 @@
 
 ## Namespaces
 prefix page:            <https://ns.rdf.link/page/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -15,8 +16,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Pages
     <https://example.org/recipes>
         a page:CollectionPage ;
-        page:title "Recipes"@en ;
-        page:url "/recipes"^^xsd:anyURI ;
+        resource:title "Recipes"@en ;
+        resource:url "/recipes"^^xsd:anyURI ;
         page:collection <https://example.org/recipes#collection>, <https://example.org/events#collection> ;
     .
 
@@ -24,13 +25,13 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Collections
     <https://example.org/recipes#collection>
         a page:Collection ;
-        page:title "Recipes"@en ;
+        resource:title "Recipes"@en ;
         page:memberType page:Article ;
     .
 
     <https://example.org/events#collection>
         a page:Collection ;
-        page:title "Events"@en ;
+        resource:title "Events"@en ;
         page:memberType <https://schema.org/Event> ;
     .
 }

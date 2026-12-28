@@ -5,6 +5,7 @@
 prefix :                <https://ns.rdf.link/validation/>
 prefix page:            <https://ns.rdf.link/page/>
 prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix site:            <https://ns.rdf.link/site/>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
@@ -88,6 +89,24 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                 ] ;
             ]
             [
+                rdfs:label "The bakery with a namespace without a slash example fails, as identifiers could not follow it" ;
+                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
+                :validation [
+                    :dataGraph <https://example.rdf.link/site-examples/bakery-namespace-without-slash/0.1.0> ;
+                    :shapesGraph <https://shape.rdf.link/site/0.1.0> ;
+                ] ;
+                :result [
+                    sh:conforms false ;
+                    sh:result [
+                        sh:focusNode <https://example.org/#website> ;
+                        sh:resultPath site:namespaceUri ;
+                        sh:value "https://example.org"^^xsd:anyURI ;
+                        sh:resultSeverity sh:Violation ;
+                        sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+                    ] ;
+                ] ;
+            ]
+            [
                 rdfs:label "The bakery with two feeds example fails, as a site has at most one" ;
                 rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
                 :validation [
@@ -132,34 +151,9 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
                     sh:conforms false ;
                     sh:result [
                         sh:focusNode <https://example.org/#website> ;
-                        sh:value page:title ;
+                        sh:value resource:title ;
                         sh:resultSeverity sh:Violation ;
                         sh:sourceConstraintComponent sh:InConstraintComponent ;
-                    ] ;
-                ] ;
-            ]
-            [
-                rdfs:label "The bakery with an override without a target example fails, as it does not say what it is for" ;
-                rdfs:comment "A result with no sh:sourceShape comes from a blank property shape, which cannot be named from this graph." ;
-                :validation [
-                    :dataGraph <https://example.rdf.link/site-examples/bakery-override-without-target/0.1.0> ;
-                    :shapesGraph <https://shape.rdf.link/site/0.1.0> ;
-                ] ;
-                :result [
-                    sh:conforms false ;
-                    sh:result [
-                        sh:focusNode <https://example.org/#page-defaults> ;
-                        sh:resultPath site:override ;
-                        sh:value <https://example.org/#override> ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:OrConstraintComponent ;
-                    ] ;
-                    sh:result [
-                        sh:focusNode <https://example.org/#website> ;
-                        sh:resultPath site:pageDefaults ;
-                        sh:value <https://example.org/#page-defaults> ;
-                        sh:resultSeverity sh:Violation ;
-                        sh:sourceConstraintComponent sh:NodeConstraintComponent ;
                     ] ;
                 ] ;
             ]

@@ -3,6 +3,7 @@
 
 ## Namespaces
 prefix page:            <https://ns.rdf.link/page/>
+prefix resource:        <https://ns.rdf.link/resource/>
 prefix sh:              <http://www.w3.org/ns/shacl#>
 prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
 
@@ -15,8 +16,8 @@ prefix xsd:             <http://www.w3.org/2001/XMLSchema#>
     ## Pages
     <https://example.org/bread>
         a page:Article ;
-        page:title "Bread"@en ;
-        page:url "/bread"^^xsd:anyURI ;
+        resource:title "Bread"@en ;
+        resource:url "/bread"^^xsd:anyURI ;
         page:status page:Baked ;
     .
 }
